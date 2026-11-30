@@ -4,3 +4,5 @@ namespace: openbao
 resources:
   - ./pki.yaml
   - ./secretproviderclass.yaml
+  - ./ca.yaml
+  - ./route.yaml
