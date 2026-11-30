@@ -1,0 +1,128 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: openbao-snapshot
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: openbao-snapshot
+spec:
+  schedule: "30 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          serviceAccountName: openbao-snapshot
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: snapshot
+              image: quay.io/openbao/openbao:2.7.3
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  export BAO_ADDR=https://openbao-active.openbao.svc.cluster.local:8200
+                  export BAO_CACERT=/ca/ca.crt
+                  BAO_TOKEN=$(bao write -field=token auth/kubernetes/login role=openbao-snapshot jwt="$(cat /var/run/secrets/openbao/token)")
+                  export BAO_TOKEN
+                  bao operator raft snapshot save /snap/openbao.snap
+                  bao token revoke -self
+              env:
+                - name: HOME
+                  value: /tmp
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: snap
+                  mountPath: /snap
+                - name: ca
+                  mountPath: /ca
+                  readOnly: true
+                - name: token
+                  mountPath: /var/run/secrets/openbao
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          containers:
+            - name: upload
+              image: rclone/rclone:1.76.0
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  test -s /snap/openbao.snap
+                  RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID=$(cat /creds/access-key-id)
+                  RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY=$(cat /creds/secret-access-key)
+                  export RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY
+                  name="openbao-$(date -u +%Y%m%dT%H%M%SZ).snap"
+                  rclone copyto /snap/openbao.snap "rustfs:openbao-snapshots/$name"
+                  rclone delete --min-age 30d rustfs:openbao-snapshots
+                  rclone lsl rustfs:openbao-snapshots
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: RCLONE_CONFIG_RUSTFS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_RUSTFS_PROVIDER
+                  value: Other
+                - name: RCLONE_CONFIG_RUSTFS_ENDPOINT
+                  value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+                - name: RCLONE_CONFIG_RUSTFS_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CACHE_DIR
+                  value: /tmp/rclone
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: snap
+                  mountPath: /snap
+                  readOnly: true
+                - name: creds
+                  mountPath: /creds
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: snap
+              emptyDir: {}
+            - name: tmp
+              emptyDir: {}
+            - name: ca
+              secret:
+                secretName: openbao-server-tls
+                items:
+                  - key: ca.crt
+                    path: ca.crt
+            - name: token
+              projected:
+                sources:
+                  - serviceAccountToken:
+                      audience: openbao
+                      expirationSeconds: 600
+                      path: token
+            - name: creds
+              csi:
+                driver: secrets-store.csi.k8s.io
+                readOnly: true
+                volumeAttributes:
+                  secretProviderClass: openbao-snapshot-oci

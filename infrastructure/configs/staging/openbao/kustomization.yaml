@@ -6,3 +6,4 @@ resources:
   - ./secretproviderclass.yaml
   - ./ca.yaml
   - ./route.yaml
+  - ./secretproviderclass-snapshot.yaml
