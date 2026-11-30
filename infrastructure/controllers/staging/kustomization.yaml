@@ -16,6 +16,7 @@ resources:
   - ./metrics-server/
   - ./netbird/
   - ./nvidia-device-plugin/
+  - ./openbao/
   - ./renovate/
   - ./rook-ceph/
   - ./rustfs/
