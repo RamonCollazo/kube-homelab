@@ -32,9 +32,30 @@ remoteAuth:
   backends:
     - social_core.backends.open_id_connect.OpenIdConnectAuth
 
-extraConfig:
-  - secret:
-      secretName: netbox-oidc
+extraVolumes:
+  - name: oidc
+    csi:
+      driver: secrets-store.csi.k8s.io
+      readOnly: true
+      volumeAttributes:
+        secretProviderClass: netbox-openbao
+extraVolumeMounts:
+  - name: oidc
+    mountPath: /run/config/extra/0
+    readOnly: true
+
+worker:
+  extraVolumes:
+    - name: oidc
+      csi:
+        driver: secrets-store.csi.k8s.io
+        readOnly: true
+        volumeAttributes:
+          secretProviderClass: netbox-openbao
+  extraVolumeMounts:
+    - name: oidc
+      mountPath: /run/config/extra/0
+      readOnly: true
 
 persistence:
   enabled: true
