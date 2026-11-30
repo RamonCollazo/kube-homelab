@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openbao-ca
+  namespace: secrets-store-csi
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIBgDCCASagAwIBAgIUZZH2vNhvA7blecoN7JAYBzzcXbgwCgYIKoZIzj0EAwIw
+    HjEcMBoGA1UEAxMTb3BlbmJhby1pbnRlcm5hbC1jYTAeFw0yNjExMzAyMjQ0MzVa
+    Fw0zNjExMjcyMjQ0MzVaMB4xHDAaBgNVBAMTE29wZW5iYW8taW50ZXJuYWwtY2Ew
+    WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQXOhK8zw56870QY4NSBXRu1rQCqRlq
+    5hhx+K44h1sgw63WQKIbWrUwMnRsJ19RoMVH+Rc/HITuLueNl9RFkyBwo0IwQDAO
+    BgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUbKxJboaF
+    95SjoYfgAk3KXOrk07IwCgYIKoZIzj0EAwIDSAAwRQIgUpm0SGh/zZe8xY8vSaaJ
+    +F5BgKxKpnGFL3uGJKP/WfUCIQDZJOqk06YFHh3ciknzwzoMx6Ydo33OvTR4G39B
+    8OsYKw==
+    -----END CERTIFICATE-----

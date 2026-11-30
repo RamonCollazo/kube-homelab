@@ -1,9 +1,7 @@
 global:
   tlsDisable: false
-
 injector:
   enabled: false
-
 server:
   extraEnvironmentVars:
     BAO_CACERT: /openbao/tls/ca.crt
@@ -75,24 +73,9 @@ server:
             file_path = "stdout"
           }
         }
-
+  updateStrategyType: RollingUpdate
+  statefulSet:
+    annotations:
+      secret.reloader.stakater.com/reload: openbao-server-tls
 ui:
   enabled: true
-
-csi:
-  enabled: true
-  agent:
-    enabled: false
-  daemonSet:
-    providersDir: /var/run/secrets-store-csi-providers
-  volumes:
-    - name: openbao-ca
-      secret:
-        secretName: openbao-server-tls
-        items:
-          - key: ca.crt
-            path: ca.crt
-  volumeMounts:
-    - name: openbao-ca
-      mountPath: /openbao/tls
-      readOnly: true
