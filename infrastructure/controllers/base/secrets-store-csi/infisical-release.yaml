@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: infisical-csi-provider
+  namespace: secrets-store-csi
+spec:
+  releaseName: infisical-csi-provider
+  interval: 15m
+  dependsOn:
+    - name: oci-secrets-provider
+  chart:
+    spec:
+      chart: infisical-csi-provider
+      version: "0.2.4"
+      sourceRef:
+        kind: HelmRepository
+        name: infisical-helm-charts
+        namespace: secrets-store-csi
+      interval: 12h
+  values:
+    namespace: secrets-store-csi
+    providerVolume:
+      hostPath: /var/run/secrets-store-csi-providers

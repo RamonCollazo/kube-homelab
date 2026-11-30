@@ -7,6 +7,8 @@ infisical:
       value: https://secrets.raymondcollazo.com
     - name: REDIS_URL
       value: redis://infisical-ds.infisical.svc.cluster.local:6379
+    - name: ALLOW_INTERNAL_IP_CONNECTIONS
+      value: "true"
   extraVolumes:
     - name: oci-secrets
       csi:
