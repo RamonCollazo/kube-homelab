@@ -68,9 +68,8 @@ spec:
                 - -ec
                 - |
                   test -s /snap/openbao.snap
-                  RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID=$(cat /creds/access-key-id)
                   RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY=$(cat /creds/secret-access-key)
-                  export RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY
+                  export RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY
                   name="openbao-$(date -u +%Y%m%dT%H%M%SZ).snap"
                   rclone copyto /snap/openbao.snap "rustfs:openbao-snapshots/$name"
                   rclone delete --min-age 30d rustfs:openbao-snapshots
@@ -84,6 +83,8 @@ spec:
                   value: Other
                 - name: RCLONE_CONFIG_RUSTFS_ENDPOINT
                   value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+                - name: RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID
+                  value: openbao-snapshot
                 - name: RCLONE_CONFIG_RUSTFS_NO_CHECK_BUCKET
                   value: "true"
                 - name: RCLONE_CACHE_DIR
