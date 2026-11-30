@@ -5,6 +5,7 @@ resources:
   - ../../base/openbao/
   - ./secrets.yaml
   - ./config.yaml
+  - ./snapshot.yaml
 configurations:
   - ./kustomizeconfig.yaml
 configMapGenerator:
@@ -19,3 +20,5 @@ configMapGenerator:
       - ./bao-config/policy-openbao-config.hcl
       - ./bao-config/role-netbox.json
       - ./bao-config/role-openbao-config.json
+      - ./bao-config/policy-openbao-snapshot.hcl
+      - ./bao-config/role-openbao-snapshot.json
