@@ -7,7 +7,6 @@ resources:
   - ./backup.yaml
   - ./datastore.yaml
   - ./secrets.yaml
-  - ./route.yaml
   - ./tokenreview.yaml
 configurations:
   - ./kustomizeconfig.yaml

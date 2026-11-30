@@ -70,5 +70,29 @@ server:
 
         service_registration "kubernetes" {}
 
+        audit "file" "stdout" {
+          options {
+            file_path = "stdout"
+          }
+        }
+
 ui:
   enabled: true
+
+csi:
+  enabled: true
+  agent:
+    enabled: false
+  daemonSet:
+    providersDir: /var/run/secrets-store-csi-providers
+  volumes:
+    - name: openbao-ca
+      secret:
+        secretName: openbao-server-tls
+        items:
+          - key: ca.crt
+            path: ca.crt
+  volumeMounts:
+    - name: openbao-ca
+      mountPath: /openbao/tls
+      readOnly: true
