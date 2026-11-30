@@ -4,3 +4,6 @@ resources:
   - ./namespace.yaml
   - ./release.yaml
   - ./repository.yaml
+  - ./openbao-repository.yaml
+  - ./openbao-csi-release.yaml
+  - ./openbao-ca.yaml
