@@ -5,5 +5,4 @@ resources:
   - ./cert-manager/
   - ./cilium/
   - ./cloudflared/
-  - ./infisical/
   - ./openbao/
