@@ -84,6 +84,8 @@ spec:
               value: /etc/hermes-managed
             - name: HERMES_WRITE_SAFE_ROOT
               value: /opt/data
+            - name: HERMES_DISABLE_LAZY_INSTALLS
+              value: "1"
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
