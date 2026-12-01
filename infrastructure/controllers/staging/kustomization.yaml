@@ -10,7 +10,6 @@ resources:
   - ../base/cnpg-barman-plugin/
   - ./dragonfly/
   - ./gateway-api/
-  - ./hermes/
   - ./kubevirt/
   - ./metrics-server/
   - ./netbird/
