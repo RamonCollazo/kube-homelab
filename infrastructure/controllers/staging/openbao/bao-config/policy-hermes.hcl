@@ -1,3 +1,3 @@
-path "secret/data/hermes" {
+path "secret/data/hermes-ramon" {
   capabilities = ["read"]
 }
