@@ -1,0 +1,33 @@
+terminal:
+  backend: local
+  cwd: /opt/data/workspace
+  env_passthrough: []
+approvals:
+  mode: manual
+  cron_mode: deny
+  single_query_mode: deny
+  unattended_mode: deny
+  approvers: []
+  deny:
+    - '*hermes-managed*'
+    - '*/proc/*/environ*'
+command_allowlist: []
+hooks_auto_accept: false
+auth:
+  adopt_external_logins: false
+security:
+  redact_secrets: true
+  allow_private_urls: false
+  protected_instruction_files: true
+browser:
+  allow_private_urls: false
+  auto_local_for_private_urls: false
+platforms:
+  api_server:
+    enabled: false
+delegation:
+  subagent_auto_approve: false
+skills:
+  inline_shell: false
+plugins:
+  auto_apply: false

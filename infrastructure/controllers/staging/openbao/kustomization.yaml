@@ -16,8 +16,10 @@ configMapGenerator:
     files:
       - ./bao-config/apply.sh
       - ./bao-config/policy-admin.hcl
+      - ./bao-config/policy-hermes-ramon.hcl
       - ./bao-config/policy-netbox.hcl
       - ./bao-config/policy-openbao-config.hcl
+      - ./bao-config/role-hermes-ramon.json
       - ./bao-config/role-netbox.json
       - ./bao-config/role-openbao-config.json
       - ./bao-config/policy-openbao-snapshot.hcl
