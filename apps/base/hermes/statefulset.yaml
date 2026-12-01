@@ -36,9 +36,9 @@ spec:
           command: ["/bin/sh", "/config/bootstrap.sh"]
           env:
             - name: HERMES_HOME
-              value: /opt/data
+              value: /opt/data/hermes
             - name: HOME
-              value: /opt/data
+              value: /opt/data/hermes
             - name: HERMES_MANAGED_DIR
               value: /etc/hermes-managed
           securityContext:
@@ -74,16 +74,16 @@ spec:
             - /bin/bash
             - -c
             - ulimit -u 4096 && umask 077 && exec /opt/hermes/.venv/bin/hermes gateway run --no-supervise --external-supervisor
-          workingDir: /opt/data/workspace
+          workingDir: /opt/data/hermes/workspace
           env:
             - name: HERMES_HOME
-              value: /opt/data
+              value: /opt/data/hermes
             - name: HOME
-              value: /opt/data
+              value: /opt/data/hermes
             - name: HERMES_MANAGED_DIR
               value: /etc/hermes-managed
             - name: HERMES_WRITE_SAFE_ROOT
-              value: /opt/data
+              value: /opt/data/hermes
             - name: HERMES_DISABLE_LAZY_INSTALLS
               value: "1"
           securityContext:
@@ -102,13 +102,13 @@ spec:
               ephemeral-storage: 2Gi
           startupProbe:
             exec:
-              command: ["/bin/sh", "-c", "find /opt/data/gateway_state.json -mmin -2 | grep -q ."]
+              command: ["/bin/sh", "-c", "find /opt/data/hermes/gateway_state.json -mmin -2 | grep -q ."]
             periodSeconds: 10
             timeoutSeconds: 10
             failureThreshold: 90
           livenessProbe:
             exec:
-              command: ["/bin/sh", "-c", "find /opt/data/gateway_state.json -mmin -10 | grep -q ."]
+              command: ["/bin/sh", "-c", "find /opt/data/hermes/gateway_state.json -mmin -10 | grep -q ."]
             periodSeconds: 60
             timeoutSeconds: 15
             failureThreshold: 3
