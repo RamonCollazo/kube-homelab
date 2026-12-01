@@ -6,7 +6,24 @@ home=/opt/data
 py=/opt/hermes/.venv/bin/python
 
 { cat /secrets/env; echo; cat /config/managed.env; } > /etc/hermes-managed/.env
-cp /config/config.yaml /etc/hermes-managed/config.yaml
+cd /opt/hermes
+"$py" -c '
+import json
+from pathlib import Path
+from utils import fast_safe_load
+
+def merge(base, top):
+    for key, value in top.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            merge(base[key], value)
+        else:
+            base[key] = value
+    return base
+
+instance = fast_safe_load(Path("/config/instance.yaml").read_text()) or {}
+shared = fast_safe_load(Path("/config/config.yaml").read_text()) or {}
+Path("/etc/hermes-managed/config.yaml").write_text(json.dumps(merge(instance, shared), indent=2) + "\n")
+'
 
 for f in config.yaml SOUL.md .env; do
   if [ -L "$home/$f" ]; then

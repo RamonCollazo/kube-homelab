@@ -1,8 +1,3 @@
-model:
-  default: gemma-4-12b
-  provider: custom
-  base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/llama/v1
-  context_length: 65536
 terminal:
   backend: local
   cwd: /opt/data/workspace

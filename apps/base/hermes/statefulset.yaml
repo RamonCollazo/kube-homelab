@@ -136,13 +136,13 @@ spec:
             sizeLimit: 8Mi
         - name: config
           configMap:
-            name: hermes-config
+            name: hermes
         - name: secrets
           csi:
             driver: secrets-store.csi.k8s.io
             readOnly: true
             volumeAttributes:
-              secretProviderClass: hermes-openbao
+              secretProviderClass: hermes
   volumeClaimTemplates:
     - metadata:
         name: data

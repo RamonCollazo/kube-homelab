@@ -1,0 +1,5 @@
+model:
+  default: gemma-4-12b
+  provider: custom
+  base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/llama/v1
+  context_length: 65536

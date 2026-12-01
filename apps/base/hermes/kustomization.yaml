@@ -4,3 +4,11 @@ resources:
   - ./namespace.yaml
   - ./serviceaccount.yaml
   - ./statefulset.yaml
+configurations:
+  - ./kustomizeconfig.yaml
+configMapGenerator:
+  - name: hermes
+    files:
+      - ./config.yaml
+      - ./managed.env
+      - ./bootstrap.sh
