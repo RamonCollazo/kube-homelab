@@ -11,3 +11,6 @@ configMapGenerator:
     behavior: merge
     files:
       - ./instance.yaml
+      - ./instance.env
+      - ./gitconfig
+      - ./plugins
