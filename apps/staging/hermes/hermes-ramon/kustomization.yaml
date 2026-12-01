@@ -13,3 +13,4 @@ configMapGenerator:
       - ./instance.yaml
       - ./instance.env
       - ./gitconfig
+      - ./plugins

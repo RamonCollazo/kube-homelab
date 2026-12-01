@@ -63,6 +63,20 @@ collect_generations(root)
 collect_runtime_generations(install_state_dir(root) / "pm-runtime")
 ' || echo "bootstrap: dependency refresh failed, continuing" >&2
 
+if [ -f /config/plugins ]; then
+  while read -r name ref; do
+    case "$name" in "" | \#*) continue ;; esac
+    marker="$home/plugins/.$name.ref"
+    if [ -d "$home/plugins/$name" ] && [ "$(cat "$marker" 2>/dev/null)" = "$ref" ]; then
+      continue
+    fi
+    force=""
+    [ -d "$home/plugins/$name" ] && force="--force"
+    /opt/hermes/.venv/bin/hermes plugins install "$name" --ref "$ref" --enable --yes-deps $force </dev/null
+    echo "$ref" > "$marker"
+  done < /config/plugins
+fi
+
 if ls "$home"/plugins/*/pyproject.toml >/dev/null 2>&1; then
   "$py" -c 'import pm; pm.sync_venv(explicit=True)'
 fi
