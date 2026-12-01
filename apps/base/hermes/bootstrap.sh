@@ -2,8 +2,15 @@
 set -eu
 umask 077
 
-home=/opt/data
+home=/opt/data/hermes
 py=/opt/hermes/.venv/bin/python
+
+mkdir -p "$home"
+chmod 0700 "$home"
+if [ "$(stat -c %u "$home")" != "$(id -u)" ]; then
+  echo "bootstrap: $home is not owned by uid $(id -u)" >&2
+  exit 1
+fi
 
 { cat /secrets/env; echo; cat /config/managed.env; } > /etc/hermes-managed/.env
 cd /opt/hermes

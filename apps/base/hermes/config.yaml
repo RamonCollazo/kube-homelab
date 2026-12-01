@@ -1,6 +1,6 @@
 terminal:
   backend: local
-  cwd: /opt/data/workspace
+  cwd: /opt/data/hermes/workspace
   env_passthrough: []
 approvals:
   mode: manual
