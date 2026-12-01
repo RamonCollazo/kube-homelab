@@ -1,0 +1,8 @@
+[user]
+	name = hermes
+	email = hermes@noreply.forgejo.raymondcollazo.com
+[url "http://forgejo-http.forgejo.svc.cluster.local:3000/"]
+	insteadOf = https://forgejo.raymondcollazo.com/
+[credential "http://forgejo-http.forgejo.svc.cluster.local:3000"]
+	username = hermes
+	helper = "!f() { test \"$1\" = get && echo \"password=${FORGEJO_TOKEN}\"; }; f"

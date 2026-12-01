@@ -1,5 +1,4 @@
 model:
-  default: gemma-4-12b
-  provider: custom
-  base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/llama/v1
-  context_length: 65536
+  default: gpt-6.1-sol
+  provider: openai-codex
+  base_url: https://chatgpt.com/backend-api/codex

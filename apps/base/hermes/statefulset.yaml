@@ -86,6 +86,8 @@ spec:
               value: /opt/data/hermes
             - name: HERMES_DISABLE_LAZY_INSTALLS
               value: "1"
+            - name: GIT_CONFIG_GLOBAL
+              value: /etc/hermes-managed/gitconfig
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
