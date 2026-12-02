@@ -20,4 +20,3 @@ resources:
   - ./rook-ceph/
   - ./rustfs/
   - ./secrets-store-csi/
-  - ../base/signal-cli/
