@@ -70,7 +70,9 @@
       "groupName": "kagent",
       "matchPackageNames": [
         "ghcr.io/kagent-dev/kagent/helm/kagent",
-        "ghcr.io/kagent-dev/kagent/helm/kagent-crds"
+        "ghcr.io/kagent-dev/kagent/helm/kagent-crds",
+        "kagent",
+        "kagent-crds"
       ],
       "allowedVersions": "<1.0.0"
     },
