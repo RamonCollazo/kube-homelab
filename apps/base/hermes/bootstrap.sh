@@ -45,7 +45,10 @@ for d in backups cron sessions logs hooks memories skills skins plans workspace 
   mkdir -p "$home/$d"
 done
 
-[ -f "$home/config.yaml" ] || cp /opt/hermes/cli-config.yaml.example "$home/config.yaml"
+if [ ! -f "$home/config.yaml" ]; then
+  "$py" -c 'from hermes_cli.config_defaults import DEFAULT_CONFIG; print("_config_version:", int(DEFAULT_CONFIG["_config_version"]))' > "$home/.config.yaml.seed"
+  mv "$home/.config.yaml.seed" "$home/config.yaml"
+fi
 [ -f "$home/SOUL.md" ] || cp /opt/hermes/docker/SOUL.md "$home/SOUL.md"
 
 "$py" /opt/hermes/scripts/docker_config_migrate.py \
