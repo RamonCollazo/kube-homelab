@@ -7,9 +7,14 @@ metadata:
 spec:
   interval: 15m
   releaseName: kagent-crds
-  chartRef:
-    kind: OCIRepository
-    name: kagent-crds
+  chart:
+    spec:
+      chart: kagent-crds
+      version: 0.10.7
+      sourceRef:
+        kind: HelmRepository
+        name: kagent
+        namespace: kagent
   upgrade:
     strategy:
       name: RetryOnFailure
@@ -26,9 +31,14 @@ spec:
   dependsOn:
     - name: kagent-crds
   releaseName: kagent
-  chartRef:
-    kind: OCIRepository
-    name: kagent
+  chart:
+    spec:
+      chart: kagent
+      version: 0.10.7
+      sourceRef:
+        kind: HelmRepository
+        name: kagent
+        namespace: kagent
   install:
     remediation:
       retries: 3
