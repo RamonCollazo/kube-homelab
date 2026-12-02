@@ -66,6 +66,15 @@
       "allowedVersions": "<1.21.0"
     },
     {
+      "description": "Group kagent CRDs and chart; hold on 0.10.x because kagent 1.x runs agents only on Agent Substrate",
+      "groupName": "kagent",
+      "matchPackageNames": [
+        "ghcr.io/kagent-dev/kagent/helm/kagent",
+        "ghcr.io/kagent-dev/kagent/helm/kagent-crds"
+      ],
+      "allowedVersions": "<1.0.0"
+    },
+    {
       "description": "Ignore OCI packages from Codeberg (not supported by Renovate)",
       "matchPackageNames": [
         "codeberg.org/forgejo-contrib/forgejo",
