@@ -6,6 +6,9 @@ resources:
   - ../../../base/hermes/
   - ./secretproviderclass.yaml
   - ./networkpolicy.yaml
+  - ./backup.yaml
+  - ./backup-secretproviderclass.yaml
+  - ./backup-networkpolicy.yaml
 configMapGenerator:
   - name: hermes
     behavior: merge

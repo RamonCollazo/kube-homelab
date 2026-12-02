@@ -1,0 +1,162 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hermes-backup
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hermes-backup
+spec:
+  schedule: "0 5 * * *"
+  timeZone: America/Puerto_Rico
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 3600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: hermes-backup
+        spec:
+          serviceAccountName: hermes-backup
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          restartPolicy: Never
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: hermes
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 10000
+            fsGroup: 10000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: archive
+              image: nousresearch/hermes-agent:v0.23.5@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+              command:
+                - /bin/sh
+                - -euc
+                - |
+                  umask 077
+                  /opt/hermes/.venv/bin/hermes backup -o /work/hermes.zip -k 0
+                  test -s /work/hermes.zip
+                  openssl cms -encrypt -binary -stream -aes-256-gcm -outform DER -in /work/hermes.zip -out /work/hermes.zip.cms /recipient/recipient.pem
+                  rm /work/hermes.zip
+                  test -s /work/hermes.zip.cms
+              workingDir: /tmp
+              env:
+                - name: HERMES_HOME
+                  value: /opt/data/hermes
+                - name: HOME
+                  value: /opt/data/hermes
+                - name: HERMES_DISABLE_LAZY_INSTALLS
+                  value: "1"
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: data
+                  mountPath: /opt/data
+                - name: work
+                  mountPath: /work
+                - name: recipient
+                  mountPath: /recipient
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          containers:
+            - name: upload
+              image: rclone/rclone:1.76.0
+              command:
+                - /bin/sh
+                - -euc
+                - |
+                  test -s /work/hermes.zip.cms
+                  RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY=$(cat /creds/secret-access-key)
+                  export RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY
+                  name="hermes-$(date -u +%Y%m%dT%H%M%SZ).zip.cms"
+                  rclone copyto /work/hermes.zip.cms "rustfs:$BUCKET/$name"
+                  rclone delete --min-age 14d "rustfs:$BUCKET"
+                  rclone lsl "rustfs:$BUCKET"
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: BUCKET
+                  value: hermes-ramon-backup
+                - name: RCLONE_CONFIG_RUSTFS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_RUSTFS_PROVIDER
+                  value: Other
+                - name: RCLONE_CONFIG_RUSTFS_ENDPOINT
+                  value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+                - name: RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID
+                  value: hermes-ramon-backup
+                - name: RCLONE_CONFIG_RUSTFS_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CACHE_DIR
+                  value: /tmp/rclone
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                  readOnly: true
+                - name: creds
+                  mountPath: /creds
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: data-hermes-ramon-0
+            - name: work
+              emptyDir:
+                sizeLimit: 8Gi
+            - name: tmp
+              emptyDir:
+                sizeLimit: 1Gi
+            - name: recipient
+              csi:
+                driver: secrets-store.csi.k8s.io
+                readOnly: true
+                volumeAttributes:
+                  secretProviderClass: hermes-backup-recipient
+            - name: creds
+              csi:
+                driver: secrets-store.csi.k8s.io
+                readOnly: true
+                volumeAttributes:
+                  secretProviderClass: hermes-backup-rustfs
