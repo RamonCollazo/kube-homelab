@@ -4,3 +4,5 @@ nameReference:
     fieldSpecs:
       - path: spec/template/spec/volumes/csi/volumeAttributes/secretProviderClass
         kind: StatefulSet
+      - path: spec/jobTemplate/spec/template/spec/volumes/csi/volumeAttributes/secretProviderClass
+        kind: CronJob
