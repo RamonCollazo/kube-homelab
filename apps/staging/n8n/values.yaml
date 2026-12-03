@@ -24,3 +24,4 @@ main:
     size: 2Gi
   extraEnvVars:
     N8N_LISTEN_ADDRESS: "0.0.0.0"
+    N8N_PROXY_HOPS: "1"
