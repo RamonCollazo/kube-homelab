@@ -50,13 +50,13 @@ spec:
               memory: 256Mi
           readinessProbe:
             httpGet:
-              path: /
+              path: /api/
               port: 80
             initialDelaySeconds: 10
             periodSeconds: 15
           livenessProbe:
             httpGet:
-              path: /
+              path: /api/
               port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
