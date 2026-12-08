@@ -32,7 +32,7 @@ Do not reorganize the top level.
 - **GitOps only.** Every change to cluster state goes through Git and Flux. Read-only `kubectl` and
   `flux` commands and `flux reconcile` are fine; `kubectl apply/edit/patch/delete` to change state is not.
 - **No plaintext secrets.** Secrets are SOPS + age encrypted with their cluster's key. The root
-  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/racknerd/...`), so `sops -e -i <file>`
+  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/racknerd/...`, `*/oci/...`), so `sops -e -i <file>`
   works from anywhere in the repo; a path with no rule is refused. The `sops-encrypted` pre-commit hook
   rejects unencrypted secrets.
 - **Renovate owns versions.** Do not bump chart or image versions by hand unless the task is exactly that.
