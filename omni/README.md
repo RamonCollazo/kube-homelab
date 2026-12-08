@@ -29,7 +29,10 @@ Steps, each safe to re-run:
 3. Install the Gateway API experimental CRDs and Cilium with Helm. Same chart and values as the
    Flux HelmRelease, so Flux adopts the release without changing it.
 4. Create `flux-system/sops-age` from an age key file (`--age-key-file`, default
-   `$SOPS_AGE_KEY_FILE` or `~/.config/sops/age/keys.txt`). Pass `none` to skip.
+   `$SOPS_AGE_KEY_FILE` or `~/.config/sops/age/keys.txt`). Pass `-` to read the key from stdin
+   (devpods hold no age key, so pipe it in for the run; it is never written to disk), or `none` to skip.
+   Example, reusing another cluster's key:
+   `kubectl --context <src> -n flux-system get secret sops-age -o jsonpath='{.data.age\.agekey}' | base64 -d | omni/bootstrap.sh --age-key-file - <cluster>`
 5. `flux bootstrap` against the origin remote. GitHub token from `GITHUB_TOKEN`, `GH_TOKEN` or `gh auth token`.
 
 Needs `omnictl`, `kubectl`, `helm`, `flux` and `git` (all in `mise.toml`).

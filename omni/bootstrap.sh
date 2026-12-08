@@ -26,7 +26,9 @@ Options (defaults in brackets):
   --cilium-values FILE      Cilium Helm values [infrastructure/controllers/<cluster>/cilium/values.yaml]
   --cilium-version VERSION  Cilium chart version [from infrastructure/controllers/base/cilium/release.yaml]
   --gateway-api TAG|none    Gateway API experimental CRDs [from infrastructure/controllers/base/gateway-api/repository.yaml]
-  --age-key-file FILE|none  age private key for SOPS [\$SOPS_AGE_KEY_FILE or ~/.config/sops/age/keys.txt]
+  --age-key-file FILE|-|none
+                            age private key for SOPS; - reads stdin, so the key never
+                            touches disk [\$SOPS_AGE_KEY_FILE or ~/.config/sops/age/keys.txt]
   --sops-secret NAME        Secret in flux-system holding the age key [sops-age]
   --git-url URL             Repo Flux syncs from [origin remote, as https]
   --branch BRANCH           Branch Flux syncs from [main]
@@ -116,8 +118,17 @@ fi
 
 [[ -f "$template" ]] || die "template not found: $template"
 [[ -f "$cilium_values" ]] || die "Cilium values not found: $cilium_values (Flux must manage Cilium with the same file)"
+age_key=""
+case "$age_key_file" in
+  none) ;;
+  -) age_key="$(cat)" ;;
+  *)
+    [[ -r "$age_key_file" ]] || die "age key file not readable: $age_key_file (use --age-key-file FILE, - for stdin, or none)"
+    age_key="$(<"$age_key_file")"
+    ;;
+esac
 if [[ "$age_key_file" != none ]]; then
-  [[ -r "$age_key_file" ]] || die "age key file not readable: $age_key_file (use --age-key-file, or none to skip SOPS)"
+  grep -q '^AGE-SECRET-KEY-' <<<"$age_key" || die "no AGE-SECRET-KEY in the age key input"
 fi
 
 cluster_name="$(awk '/^kind:[[:space:]]*Cluster/{c=1} c && /^name:/{print $2; exit}' "$template")"
@@ -139,7 +150,7 @@ template        ${template#"$repo_root"/}
 kubeconfig      $kubeconfig
 cilium          $cilium_version, ${cilium_values#"$repo_root"/}
 gateway api     $gateway_api
-sops secret     $([[ "$age_key_file" == none ]] && echo skipped || echo "flux-system/$sops_secret from $age_key_file")
+sops secret     $(case "$age_key_file" in none) echo skipped ;; -) echo "flux-system/$sops_secret from stdin" ;; *) echo "flux-system/$sops_secret from $age_key_file" ;; esac)
 flux            $git_url $branch $flux_path
 EOF
 if $dry_run; then
@@ -179,8 +190,9 @@ kubectl wait --for=condition=Ready nodes --all --timeout=10m
 if [[ "$age_key_file" != none ]]; then
   log "Creating flux-system/$sops_secret from the age key file"
   kubectl create namespace flux-system --dry-run=client -o yaml | kubectl apply -f -
-  kubectl -n flux-system create secret generic "$sops_secret" \
-    --from-file=age.agekey="$age_key_file" --dry-run=client -o yaml | kubectl apply -f -
+  printf '%s\n' "$age_key" |
+    kubectl -n flux-system create secret generic "$sops_secret" \
+      --from-file=age.agekey=/dev/stdin --dry-run=client -o yaml | kubectl apply -f -
 fi
 
 log "Bootstrapping Flux"
