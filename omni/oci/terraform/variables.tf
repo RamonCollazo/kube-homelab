@@ -56,12 +56,12 @@ variable "image_file" {
 
 variable "ocpus" {
   type    = number
-  default = 2
+  default = 4
 }
 
 variable "memory_gbs" {
   type    = number
-  default = 12
+  default = 24
 }
 
 variable "boot_volume_gbs" {
