@@ -1,0 +1,24 @@
+kind: Cluster
+name: homelab-oci
+talos:
+  version: v1.14.7
+kubernetes:
+  version: 1.36.7
+features:
+  diskEncryption: true
+patches:
+  - name: cni-proxy
+    file: ./patches/cni-proxy.yaml
+  - name: single-node
+    file: ./patches/single-node.yaml
+  - name: oci-time
+    file: ./patches/oci-time.yaml
+---
+kind: Machine
+name: 48f4e3d0-1006-442c-b702-19f1ae5f0c82
+patches:
+  - file: ./patches/homelab-oci-01.yaml
+---
+kind: ControlPlane
+machines:
+  - 48f4e3d0-1006-442c-b702-19f1ae5f0c82
