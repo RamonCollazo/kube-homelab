@@ -6,3 +6,5 @@ resources:
   - ./gateway-api/
   - ./local-path-provisioner/
   - ./mariadb/
+  - ./mongodb/
+  - ./reloader/
