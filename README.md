@@ -120,9 +120,9 @@ These are the end-user applications currently deployed on the staging cluster.
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nextcloud.png" width="64"/> | **Nextcloud** | Self-hosted file sync, sharing, and collaboration platform. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/open-webui.png" height="40"/> | **Open WebUI** | AI chat interface backed by Ollama with GPU acceleration. |
 
-### Racknerd Apps
+### OCI Apps
 
-Applications running on the VPS cluster, requiring a direct public IP or high-availability independent of the home network.
+Applications running on `homelab-oci` (single Talos node on OCI Always Free), requiring a direct public IP or high availability independent of the home network.
 
 | | Name | Description |
 | :---: | :--- | :--- |
