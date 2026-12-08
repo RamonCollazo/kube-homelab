@@ -35,6 +35,20 @@ spec:
           selector:
             matchLabels:
               public-gateway: "true"
+    - name: unifi-https
+      protocol: HTTPS
+      port: 443
+      hostname: "unifi.raymondcollazo.com"
+      tls:
+        certificateRefs:
+          - kind: Secret
+            name: unifi-https-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              public-gateway: "true"
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
