@@ -34,3 +34,16 @@ resource "oci_core_instance" "node" {
     ignore_changes = [source_details[0].source_id]
   }
 }
+
+resource "oci_core_volume" "data" {
+  compartment_id      = local.compartment_id
+  availability_domain = local.availability_domain
+  display_name        = "${var.name}-data"
+  size_in_gbs         = var.data_volume_gbs
+}
+
+resource "oci_core_volume_attachment" "data" {
+  attachment_type = "paravirtualized"
+  instance_id     = oci_core_instance.node.id
+  volume_id       = oci_core_volume.data.id
+}

@@ -4,3 +4,5 @@ resources:
   - ./cilium/
   - ./cert-manager/
   - ./gateway-api/
+  - ./local-path-provisioner/
+  - ./mariadb/
