@@ -1,0 +1,77 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wordpress-smartrenergy-backup
+  namespace: wordpress-smartrenergy
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 172800
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          initContainers:
+            - name: dump
+              image: mariadb:12.3
+              command:
+                - /bin/bash
+                - -c
+                - |
+                  set -euo pipefail
+                  DATE=$(date +%Y-%m-%d)
+                  echo "$DATE" > /backup/date
+                  mariadb-dump \
+                    -h wordpress-smartrenergy-db.wordpress-smartrenergy.svc.cluster.local \
+                    -u root \
+                    --single-transaction \
+                    wordpress-smartrenergy | gzip > /backup/wordpress-smartrenergy-$DATE.sql.gz
+              env:
+                - name: MYSQL_PWD
+                  valueFrom:
+                    secretKeyRef:
+                      name: wordpress-smartrenergy-db-root-secret
+                      key: password
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: rclone/rclone:1.76.0
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -eu
+                  DATE=$(cat /backup/date)
+                  rclone copyto /backup/wordpress-smartrenergy-$DATE.sql.gz rustfs:wordpress-smartrenergy-db/wordpress-smartrenergy-$DATE.sql.gz
+              env:
+                - name: RCLONE_CONFIG_RUSTFS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_RUSTFS_PROVIDER
+                  value: Other
+                - name: RCLONE_CONFIG_RUSTFS_ENDPOINT
+                  value: https://rustfs-s3.raymondcollazo.com
+                - name: RCLONE_CONFIG_RUSTFS_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: rustfs-backup-creds
+                      key: ACCESS_KEY_ID
+                - name: RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: rustfs-backup-creds
+                      key: ACCESS_SECRET_KEY
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          volumes:
+            - name: backup
+              emptyDir: {}
