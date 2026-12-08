@@ -9,7 +9,7 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo_root="$(git -C "$script_dir" rev-parse --show-toplevel)"
+repo_root="$(dirname "$script_dir")"
 
 usage() {
   cat <<EOF
@@ -109,8 +109,9 @@ if [[ -z "$gateway_api" ]]; then
   gateway_api="$([[ -f "$gw_repo" ]] && yaml_field "$gw_repo" tag || echo none)"
 fi
 if [[ -z "$git_url" ]]; then
-  git_url="$(git -C "$repo_root" remote get-url origin)"
-  git_url="$(sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@([^/]+)/#https://\1/#; s#\.git$##' <<<"$git_url")"
+  git_url="$(git -C "$repo_root" remote get-url origin 2>/dev/null)" ||
+    die "cannot read the origin remote in $repo_root; pass --git-url"
+  git_url="$(sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@([^/]+)/#https://\1/#; s#^(https?://)[^/@]*@#\1#; s#\.git$##' <<<"$git_url")"
 fi
 
 [[ -f "$template" ]] || die "template not found: $template"
