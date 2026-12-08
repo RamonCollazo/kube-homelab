@@ -14,7 +14,8 @@ The single GitOps source of truth for two Kubernetes clusters, reconciled by Flu
 
 | Path | Holds |
 |---|---|
-| `clusters/{staging,racknerd}/` | Flux entrypoints and each cluster's `.sops.yaml` |
+| `clusters/{staging,racknerd}/` | Flux entrypoints |
+| `.sops.yaml` | SOPS creation rules: picks each cluster's age key from the file's path |
 | `apps/base/<app>/` | Base app definitions (HelmRelease, repository, shared manifests) |
 | `apps/{staging,racknerd}/<app>/` | Cluster overlays: secrets, databases, routes, values |
 | `apps/<cluster>/kustomization.yaml` | Which apps are enabled. A commented-out entry is disabled |
@@ -30,8 +31,10 @@ Do not reorganize the top level.
 
 - **GitOps only.** Every change to cluster state goes through Git and Flux. Read-only `kubectl` and
   `flux` commands and `flux reconcile` are fine; `kubectl apply/edit/patch/delete` to change state is not.
-- **No plaintext secrets.** Secrets are SOPS + age encrypted using the cluster's `.sops.yaml`. The
-  `sops-encrypted` pre-commit hook rejects unencrypted secrets.
+- **No plaintext secrets.** Secrets are SOPS + age encrypted with their cluster's key. The root
+  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/racknerd/...`), so `sops -e -i <file>`
+  works from anywhere in the repo; a path with no rule is refused. The `sops-encrypted` pre-commit hook
+  rejects unencrypted secrets.
 - **Renovate owns versions.** Do not bump chart or image versions by hand unless the task is exactly that.
 - **Base and overlay.** Shared definitions in `apps/base/`, cluster-specific values in the overlay.
 - **Config rollout.** Environment variables go in a plain static ConfigMap. File-based config (mounted
