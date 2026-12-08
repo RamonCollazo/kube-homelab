@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - ./wordpress/capstone/
   - ./wordpress/smartrenergy/
+  - ./wordpress/sietejoyeria/
   - ./unifi/
