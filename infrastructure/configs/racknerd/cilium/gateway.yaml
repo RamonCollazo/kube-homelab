@@ -21,20 +21,6 @@ spec:
           selector:
             matchLabels:
               public-gateway: "true"
-    - name: smartrenergy-https
-      protocol: HTTPS
-      port: 443
-      hostname: "smartrenergy.com"
-      tls:
-        certificateRefs:
-          - kind: Secret
-            name: smartrenergy-tls
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              public-gateway: "true"
     - name: raymondcollazo-https
       protocol: HTTPS
       port: 443
