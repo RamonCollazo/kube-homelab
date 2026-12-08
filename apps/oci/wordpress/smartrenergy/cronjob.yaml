@@ -59,6 +59,8 @@ spec:
                   value: https://rustfs-s3.raymondcollazo.com
                 - name: RCLONE_CONFIG_RUSTFS_NO_CHECK_BUCKET
                   value: "true"
+                - name: RCLONE_CONFIG_RUSTFS_SIGN_ACCEPT_ENCODING
+                  value: "false"
                 - name: RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID
                   valueFrom:
                     secretKeyRef:
