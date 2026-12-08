@@ -122,7 +122,7 @@ compose` under `sops exec-env`, so decrypted values reach it through the environ
 plaintext never touches disk.
 
 This machine has **its own age recipient**, distinct from the cluster keys in
-`clusters/*/.sops.yaml`. A compromise of the VPS must not expose cluster secrets.
+the root `.sops.yaml`. A compromise of the VPS must not expose cluster secrets.
 
 ```
 age1tmvafqxwdw0nmpw9pryhgmpnuxjm9y6wztnas048zf3zvjgm29fsjls3gv

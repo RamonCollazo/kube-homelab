@@ -1,0 +1,7 @@
+creation_rules:
+  - path_regex: (^|/)(apps|infrastructure/[^/]+|monitoring/[^/]+)/staging/.+\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age10u5tg7sqes7uqs4f9s0k449vn4j3kl4x9ge3mulaq2w8crqchu7q5fe6e5
+  - path_regex: (^|/)(apps|infrastructure/[^/]+|monitoring/[^/]+)/racknerd/.+\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1gxhgy64rr6u6rfw9kkawq40j4k3vfnha53rc7rxwnp4hjzm64ymqfu57gk
