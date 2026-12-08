@@ -6,7 +6,7 @@ It replaces the racknerd k3s VPS.
 | Path | Holds |
 |---|---|
 | `build-image.sh` | Builds the Talos `oracle-arm64` image with Omni join kernel args, as an `.oci` archive |
-| `terraform/` | VCN, subnet, security list, image and state buckets, image import, the instance |
+| `terraform/` | VCN, subnet, security list, image and state buckets, image import, the instance, the data volume |
 | `cluster-template.yaml`, `patches/` | Omni cluster template, applied once the machine has joined |
 
 ## Outside the repo
@@ -38,5 +38,13 @@ within a few minutes of boot; then put its UUID in `cluster-template.yaml` and s
 The ingress ports mirror racknerd: 80/443 for the gateway, 8080 UniFi inform, 8443 and 8843 UniFi
 passthrough, 3478 and 10001 UDP. Talos (50000) and Kubernetes (6443) stay closed: the node talks
 to Omni over SideroLink.
+
+## Storage
+
+PVCs use local-path-provisioner (default StorageClass `local-path`) on a separate 50 GB block
+volume. Talos mounts it as the user volume `local-path-provisioner` at
+`/var/mnt/local-path-provisioner` (`patches/local-path-volume.yaml`). The boot disk cannot hold PVCs:
+EPHEMERAL already fills it, and the kubelet sees `/var/mnt` read-only except for user volumes.
+Boot and data volume together use 150 of the 200 GB Always Free block storage.
 
 Once the cluster runs, the state moves to the `homelab-oci-tfstate` bucket.

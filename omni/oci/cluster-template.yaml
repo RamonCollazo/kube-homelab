@@ -18,6 +18,7 @@ kind: Machine
 name: 48f4e3d0-1006-442c-b702-19f1ae5f0c82
 patches:
   - file: ./patches/homelab-oci-01.yaml
+  - file: ./patches/local-path-volume.yaml
 ---
 kind: ControlPlane
 machines:

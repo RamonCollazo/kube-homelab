@@ -69,3 +69,9 @@ variable "boot_volume_gbs" {
   type        = number
   default     = 100
 }
+
+variable "data_volume_gbs" {
+  description = "Data volume for local-path PVCs. Counts toward the same 200 GB as the boot volume."
+  type        = number
+  default     = 50
+}
