@@ -13,8 +13,10 @@ It replaces the racknerd k3s VPS.
 
 - OCI user `homelab-tofu`, profile `homelab-tofu` in `~/.oci/config`. Its policy allows
   `manage all-resources in compartment homelab-oci` only.
-- Quota policy `free-tier-cap` (root) caps A1 at 4 OCPU / 24 GB / 200 GB in one availability domain
-  and zero elsewhere. Budget `free-tier-alarm` alerts at $1.
+- Quota policy `free-tier-cap` (root) zeroes compute and block storage, then allows A1 4 OCPU / 24 GB /
+  200 GB in one availability domain. A1 also has region-wide quotas (`standard-a1-core-regional-count`,
+  `standard-a1-memory-regional-count`) that the zero lines cover too; they must be set to 4 / 24 or every
+  launch fails with `QuotaExceeded`. Budget `free-tier-alarm` alerts at $1.
 - State, tfvars and built images: `~/.local/share/homelab-oci/`.
 
 ## Build
