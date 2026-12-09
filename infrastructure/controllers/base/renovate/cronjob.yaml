@@ -16,7 +16,7 @@ spec:
             - name: renovate
               # Update this to the latest available and then enable Renovate on
               # the manifest
-              image: renovate/renovate:45.24.4
+              image: renovate/renovate:45.24.5
               args:
                 - RamonCollazo/kube-homelab
               # Environment Variables
