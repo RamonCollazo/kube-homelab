@@ -45,7 +45,7 @@ spec:
               type: RuntimeDefault
           initContainers:
             - name: archive
-              image: nousresearch/hermes-agent:v0.23.5@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+              image: nousresearch/hermes-agent:v1.0.0@sha256:0e964bd756f03328d591d12e5457259fdc494f014defc800dfe36798f9d392a8
               command:
                 - /bin/sh
                 - -euc

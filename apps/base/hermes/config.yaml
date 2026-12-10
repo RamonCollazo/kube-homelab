@@ -11,7 +11,8 @@ approvals:
   deny:
     - '*hermes-managed*'
     - '*/proc/*/environ*'
-command_allowlist: []
+command_allowlist:
+  - git push to main/master (default branch)
 hooks_auto_accept: false
 auth:
   adopt_external_logins: false
@@ -27,6 +28,7 @@ platforms:
     enabled: false
 delegation:
   subagent_auto_approve: false
+  max_iterations: 250
 skills:
   inline_shell: false
 plugins:
