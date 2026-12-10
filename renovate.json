@@ -77,6 +77,16 @@
       "allowedVersions": "<1.0.0"
     },
     {
+      "description": "Hold the mariadb-dump client in the OCI WordPress backup CronJobs on 12.x to match the MariaDB 12.3 servers they dump, so a dump stays restorable on those servers; lift when the servers move to 13",
+      "matchPackageNames": [
+        "mariadb"
+      ],
+      "matchFileNames": [
+        "apps/oci/wordpress/*/cronjob.yaml"
+      ],
+      "allowedVersions": "<13"
+    },
+    {
       "description": "Ignore OCI packages from Codeberg (not supported by Renovate)",
       "matchPackageNames": [
         "codeberg.org/forgejo-contrib/forgejo",
