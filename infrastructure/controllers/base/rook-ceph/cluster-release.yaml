@@ -18,6 +18,9 @@ spec:
   dependsOn:
     - name: rook-ceph
       namespace: rook-ceph
+  upgrade:
+    serverSideApply: enabled
+    timeout: 15m
   valuesFrom:
     - kind: ConfigMap
       name: rook-ceph-cluster-values
