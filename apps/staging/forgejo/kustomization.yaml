@@ -4,7 +4,6 @@ namespace: forgejo
 resources:
   - ../../base/forgejo/
   - ./database.yaml
-  - ./datastore.yaml
   - ./route.yaml
   - ./secrets.yaml
   - ./backup.yaml
@@ -14,3 +13,6 @@ configMapGenerator:
   - name: forgejo-values
     files:
       - values.yaml=values.yaml
+  - name: forgejo-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml

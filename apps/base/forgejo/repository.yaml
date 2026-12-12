@@ -7,3 +7,12 @@ spec:
   type: oci
   url: oci://codeberg.org/forgejo-contrib
   interval: 24h
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: valkey
+  namespace: forgejo
+spec:
+  interval: 24h
+  url: https://valkey.io/valkey-helm
