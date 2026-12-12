@@ -1,0 +1,23 @@
+fullnameOverride: nextcloud-ds
+
+image:
+  registry: docker.io
+  repository: valkey/valkey
+  tag: "9.2.2"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+persistence:
+  enabled: false
+
+extraConfig: |
+  maxmemory 384mb
+  maxmemory-policy noeviction
+  save ""
+  appendonly no
