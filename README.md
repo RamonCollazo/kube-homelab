@@ -16,11 +16,10 @@ If you are on your own homelab journey, I hope this repository serves as a valua
 
 ## Cluster Architecture
 
-This repository manages **three clusters**, all reconciled by the same Flux GitOps workflow from this monorepo:
+This repository manages **two clusters**, both reconciled by the same Flux GitOps workflow from this monorepo:
 
   * **staging**: the multi-node Talos cluster at home that runs most apps.
   * **oci**: a single-node Talos cluster on Oracle Cloud Always Free for apps that need a direct public IP or must stay up independently of the home network.
-  * **racknerd**: a single-node k3s VPS that acts as the public HTTPS entry point, proxying traffic to the staging cluster's gateway.
 
 ### ⚙️ Core Technologies & Principles
 
@@ -47,18 +46,15 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 ├── apps/
 │   ├── base/          # App HelmRelease + HelmRepository definitions
 │   ├── staging/       # Staging overlays: secrets, DB clusters, Valkey, routes, values
-│   ├── oci/           # OCI overlays: WordPress sites and the Unifi Network Application
-│   └── racknerd/      # Racknerd overlays: the public HTTPS proxy to staging
+│   └── oci/           # OCI overlays: WordPress sites and the Unifi Network Application
 ├── infrastructure/
 │   ├── controllers/
 │   │   ├── base/      # Shared operators (Cilium, CNPG, Rook-Ceph, cert-manager, etc.)
 │   │   ├── staging/   # Staging-specific controller overrides
-│   │   ├── oci/       # OCI-specific controllers (local-path, MariaDB, MongoDB, etc.)
-│   │   └── racknerd/  # Racknerd-specific controller overrides
+│   │   └── oci/       # OCI-specific controllers (local-path, MariaDB, MongoDB, etc.)
 │   └── configs/
 │       ├── staging/   # Staging cluster config (gateway, cloudflared, OpenBao, etc.)
-│       ├── oci/       # OCI cluster config (gateway, TLS)
-│       └── racknerd/  # Racknerd cluster config (gateway, TLS)
+│       └── oci/       # OCI cluster config (gateway, TLS)
 ├── monitoring/
 │   └── controllers/
 │       ├── base/      # Monitoring stack (kube-prometheus-stack, smartctl-exporter, Hubble UI)
@@ -68,8 +64,7 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 │   └── oci/           # OCI cluster template, Talos image build, and Terraform
 ├── clusters/
 │   ├── staging/       # Flux entrypoint for the staging cluster
-│   ├── oci/           # Flux entrypoint for the oci cluster
-│   └── racknerd/      # Flux entrypoint for the racknerd cluster
+│   └── oci/           # Flux entrypoint for the oci cluster
 ├── machines/          # Host-level Docker Compose apps outside Flux (self-hosted Omni)
 └── scripts/           # Repo tooling (SOPS encryption check, setup)
 ```
@@ -102,14 +97,6 @@ A single-node cluster that works around CGNAT at home. It hosts applications tha
 | Device | CPU & Memory | Storage | OS | Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **VM.Standard.A1.Flex (arm64)** | 4 OCPU / 24GB RAM | 100GB boot, 50GB data volume | **Talos Linux** | **Single-node cluster** |
-
-### Racknerd Cluster (VPS)
-
-A single-node cloud VPS that serves as the public HTTPS entry point and proxies requests to the staging cluster's gateway.
-
-| Device | CPU & Memory | OS | Role |
-| :--- | :--- | :--- | :--- |
-| **KVM VPS (RackNerd)** | 6 vCPU / 8GB RAM | **Ubuntu 24.04** | **Single-node k3s** |
 
 ---
 
@@ -150,12 +137,6 @@ Applications running on `homelab-oci` (single Talos node on OCI Always Free), re
 | :---: | :--- | :--- |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/unifi.png" height="40"/> | **Unifi Network Application** | Manages and monitors Unifi network devices at home over a direct public IP (bypasses CGNAT), backed by the MongoDB operator. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wordpress.png" height="40"/> | **WordPress** | Three always-on WordPress sites (capstone, smartrenergy, sietejoyeria) on the MariaDB operator. |
-
-### Racknerd Apps
-
-| | Name | Description |
-| :---: | :--- | :--- |
-| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cilium.png" height="40"/> | **Staging Cluster Proxy** | Gateway API route that forwards public HTTPS traffic to the staging cluster's gateway. |
 
 ### Infrastructure
 

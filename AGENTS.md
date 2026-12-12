@@ -8,16 +8,16 @@ in your own user-level agent config, not here.
 The single GitOps source of truth for two Kubernetes clusters, reconciled by FluxCD:
 
 - `staging`: home cluster, Talos Linux managed through Omni.
-- `racknerd`: single-node k3s VPS.
+- `oci`: single-node Oracle Cloud cluster, Talos Linux managed through Omni.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `clusters/{staging,racknerd}/` | Flux entrypoints |
+| `clusters/{staging,oci}/` | Flux entrypoints |
 | `.sops.yaml` | SOPS creation rules: picks each cluster's age key from the file's path |
 | `apps/base/<app>/` | Base app definitions (HelmRelease, repository, shared manifests) |
-| `apps/{staging,racknerd}/<app>/` | Cluster overlays: secrets, databases, routes, values |
+| `apps/{staging,oci}/<app>/` | Cluster overlays: secrets, databases, routes, values |
 | `apps/<cluster>/kustomization.yaml` | Which apps are enabled. A commented-out entry is disabled |
 | `infrastructure/{controllers,configs,crds}/` | Operators, cluster configuration, CRDs |
 | `monitoring/{controllers,configs}/` | Monitoring stack and its configuration |
@@ -32,7 +32,7 @@ Do not reorganize the top level.
 - **GitOps only.** Every change to cluster state goes through Git and Flux. Read-only `kubectl` and
   `flux` commands and `flux reconcile` are fine; `kubectl apply/edit/patch/delete` to change state is not.
 - **No plaintext secrets.** Secrets are SOPS + age encrypted with their cluster's key. The root
-  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/racknerd/...`, `*/oci/...`), so `sops -e -i <file>`
+  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/oci/...`), so `sops -e -i <file>`
   works from anywhere in the repo; a path with no rule is refused. The `sops-encrypted` pre-commit hook
   rejects unencrypted secrets.
 - **Renovate owns versions.** Do not bump chart or image versions by hand unless the task is exactly that.

@@ -1,5 +1,5 @@
 # Workspace-local secrets (gitignored, persists on the host bind mount):
-# OMNI_ENDPOINT, OMNI_SERVICE_ACCOUNT_KEY, RACKNERD_KUBECONFIG_B64.
+# OMNI_ENDPOINT, OMNI_SERVICE_ACCOUNT_KEY.
 [env]
 _.file = ".env"
 
@@ -31,19 +31,11 @@ prek = "latest"
 gh = "latest"
 
 [tasks.kubeconfig]
-description = "Rebuild ~/.kube/config for racknerd + staging from env credentials"
+description = "Rebuild ~/.kube/config for staging from env credentials"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p "$HOME/.kube"
-
-if [ -n "${RACKNERD_KUBECONFIG_B64:-}" ]; then
-  umask 077
-  printf '%s' "$RACKNERD_KUBECONFIG_B64" | base64 -d > "$HOME/.kube/racknerd.yaml"
-  echo "racknerd: kubeconfig written from RACKNERD_KUBECONFIG_B64"
-else
-  echo "racknerd: RACKNERD_KUBECONFIG_B64 unset, keeping existing file (if any)"
-fi
 
 if [ -n "${OMNI_SERVICE_ACCOUNT_KEY:-}" ] && [ -n "${OMNI_ENDPOINT:-}" ]; then
   omnictl kubeconfig "$HOME/.kube/staging.yaml" -c homelab-staging \
