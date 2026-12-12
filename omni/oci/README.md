@@ -1,7 +1,6 @@
 # homelab-oci
 
 Single-node Talos cluster on Oracle Cloud Always Free (VM.Standard.A1.Flex, arm64), managed by Omni.
-It replaces the racknerd k3s VPS.
 
 | Path | Holds |
 |---|---|
@@ -35,7 +34,7 @@ terraform apply -var-file="$HOME/.local/share/homelab-oci/terraform.tfvars" \
 `terraform.tfvars` holds `tenancy_ocid`. The machine appears in Omni (`omnictl get machines`)
 within a few minutes of boot; then put its UUID in `cluster-template.yaml` and sync it.
 
-The ingress ports mirror racknerd: 80/443 for the gateway, 8080 UniFi inform, 8443 and 8843 UniFi
+Ingress ports: 80/443 for the gateway, 8080 UniFi inform, 8443 and 8843 UniFi
 passthrough, 3478 and 10001 UDP. Talos (50000) and Kubernetes (6443) stay closed: the node talks
 to Omni over SideroLink.
 
