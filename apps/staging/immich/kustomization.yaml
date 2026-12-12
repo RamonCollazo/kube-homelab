@@ -4,7 +4,6 @@ namespace: immich
 resources:
   - ../../base/immich/
   - ./database.yaml
-  - ./datastore.yaml
   - ./storage.yaml
   - ./route.yaml
   - ./secrets.yaml
@@ -16,3 +15,6 @@ configMapGenerator:
   - name: immich-values
     files:
       - values.yaml=values.yaml
+  - name: immich-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml
