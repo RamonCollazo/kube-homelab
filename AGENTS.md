@@ -48,7 +48,7 @@ Do not reorganize the top level.
 `omnictl`, `cilium`, `sops`, `age`, `gh`, `pre-commit`/`prek`) at `latest`. Python is the exception:
 it is pinned because it runs the commit hooks (pre-commit, commitizen via pipx), so a Python
 release cannot break committing; it moves only through a Renovate PR. mise loads workspace secrets
-from a gitignored `.env`; `mise run kubeconfig` builds kubeconfigs from it. Never commit `.env`.
+from a gitignored `.env`; `mise run kubeconfig` builds the staging and oci kubeconfigs from it. Never commit `.env`.
 
 ## Making a change
 
