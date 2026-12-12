@@ -4,7 +4,6 @@ namespace: netbox
 resources:
   - ../../base/netbox/
   - ./database.yaml
-  - ./datastore.yaml
   - ./route.yaml
   - ./secrets.yaml
   - ./secretproviderclass.yaml
@@ -17,3 +16,6 @@ configMapGenerator:
   - name: netbox-values
     files:
       - values.yaml=values.yaml
+  - name: netbox-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml

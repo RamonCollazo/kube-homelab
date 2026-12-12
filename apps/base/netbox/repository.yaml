@@ -7,3 +7,12 @@ metadata:
 spec:
   interval: 24h
   url: https://netbox-community.github.io/netbox-chart/
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: valkey
+  namespace: netbox
+spec:
+  interval: 24h
+  url: https://valkey.io/valkey-helm
