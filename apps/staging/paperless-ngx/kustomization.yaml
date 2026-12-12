@@ -4,8 +4,15 @@ namespace: paperless-ngx
 resources:
   - ../../base/paperless-ngx/
   - ./database.yaml
-  - ./datastore.yaml
   - ./storage.yaml
   - ./routes.yaml
   - ./configmap.yaml
   - ./secrets.yaml
+
+configurations:
+  - kustomizeconfig.yaml
+
+configMapGenerator:
+  - name: paperless-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml

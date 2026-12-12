@@ -4,7 +4,6 @@ namespace: open-webui
 resources:
   - ../../base/open-webui/
   - ./database.yaml
-  - ./datastore.yaml
   - ./route.yaml
   - ./secrets.yaml
   - ./backup.yaml
@@ -16,3 +15,6 @@ configMapGenerator:
   - name: open-webui-values
     files:
       - values.yaml=values.yaml
+  - name: open-webui-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml

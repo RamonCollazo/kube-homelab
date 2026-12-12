@@ -1,0 +1,28 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: open-webui-ds
+  namespace: open-webui
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: valkey
+      version: 1.1.1
+      sourceRef:
+        kind: HelmRepository
+        name: valkey
+        namespace: open-webui
+  install:
+    disableTakeOwnership: true
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 1m
+  upgrade:
+    remediation:
+      retries: 3
+  valuesFrom:
+    - kind: ConfigMap
+      name: open-webui-valkey-values
+      valuesKey: values.yaml
