@@ -8,3 +8,5 @@ resources:
   - ./gotenberg.yaml
   - ./paperless-ai.yaml
   - ./paperless-gpt.yaml
+  - ./repository.yaml
+  - ./valkey-release.yaml
