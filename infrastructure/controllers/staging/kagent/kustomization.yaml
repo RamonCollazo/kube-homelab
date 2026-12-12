@@ -4,6 +4,8 @@ namespace: kagent
 resources:
   - ../../base/kagent/
   - ./database.yaml
+  - ./secrets.yaml
+  - ./backup.yaml
 
 configurations:
   - kustomizeconfig.yaml
