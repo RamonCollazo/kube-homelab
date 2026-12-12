@@ -7,3 +7,12 @@ metadata:
 spec:
   interval: 24h
   url: https://nextcloud.github.io/helm/
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: valkey
+  namespace: nextcloud
+spec:
+  interval: 24h
+  url: https://valkey.io/valkey-helm

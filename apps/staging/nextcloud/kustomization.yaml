@@ -4,7 +4,6 @@ namespace: nextcloud
 resources:
   - ../../base/nextcloud/
   - ./database.yaml
-  - ./datastore.yaml
   - ./storage.yaml
   - ./route.yaml
   - ./secrets.yaml
@@ -16,3 +15,6 @@ configMapGenerator:
   - name: nextcloud-values
     files:
       - values.yaml=values.yaml
+  - name: nextcloud-valkey-values
+    files:
+      - values.yaml=valkey/values.yaml
