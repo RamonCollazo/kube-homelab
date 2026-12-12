@@ -6,6 +6,7 @@ metadata:
   namespace: nextcloud
 spec:
   instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.1-system-trixie
   storage:
     size: 50Gi
   postgresql:
