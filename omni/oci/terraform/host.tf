@@ -148,7 +148,8 @@ resource "oci_core_instance" "host" {
     ignore_changes = [source_details[0].source_id, metadata]
   }
 
-  depends_on = [oci_core_shape_management.fcos_a1]
+  # The Talos node must shrink before the host fits in the A1 free quota.
+  depends_on = [oci_core_shape_management.fcos_a1, oci_core_instance.node]
 }
 
 data "oci_core_vnic_attachments" "host" {

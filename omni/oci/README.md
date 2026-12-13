@@ -65,8 +65,9 @@ NetBird and Omni. It replaces the Talos node, which is deleted once its apps run
   is on NetBird; then set it to `[]`. The subnet security list still opens the UniFi ports to every
   instance in the subnet until the Talos node goes.
 - Free tier: A1 is 4 OCPU / 24 GB across all instances and block storage is 200 GB. The host takes
-  2 / 12 and 50 GB, so **the Talos node must be at 2 / 12 before the first apply** (it is at 4 / 24),
-  or the launch fails with `QuotaExceeded`. Boot 100 + data 50 + host 50 = 200 GB.
+  2 / 12 and 50 GB, so the Talos node runs at 2 / 12 (`ocpus`, `memory_gbs`). Shrinking it is an
+  in-place update that reboots the node; the host depends on it, so one apply shrinks the node first
+  and then launches the host. Boot 100 + data 50 + host 50 = 200 GB.
 
 ```sh
 ./fetch-fcos.sh stable

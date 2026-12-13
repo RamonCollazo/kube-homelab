@@ -55,13 +55,15 @@ variable "image_file" {
 }
 
 variable "ocpus" {
-  type    = number
-  default = 4
+  description = "Talos node OCPUs. A1 Always Free is 4 OCPU across all instances, shared with the host."
+  type        = number
+  default     = 2
 }
 
 variable "memory_gbs" {
-  type    = number
-  default = 24
+  description = "Talos node memory. A1 Always Free is 24 GB across all instances, shared with the host."
+  type        = number
+  default     = 12
 }
 
 variable "boot_volume_gbs" {
