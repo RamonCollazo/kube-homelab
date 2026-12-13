@@ -30,6 +30,25 @@ resource "oci_core_shape_management" "fcos_a1" {
   shape_name     = "VM.Standard.A1.Flex"
 }
 
+data "oci_core_compute_global_image_capability_schemas" "global" {}
+
+# A QCOW2 import defaults to BIOS, which A1 (arm64) cannot boot, and an
+# instance cannot override the firmware, so the image itself declares UEFI.
+resource "oci_core_compute_image_capability_schema" "fcos" {
+  compartment_id                                      = local.compartment_id
+  image_id                                            = oci_core_image.fcos.id
+  compute_global_image_capability_schema_version_name = data.oci_core_compute_global_image_capability_schemas.global.compute_global_image_capability_schemas[0].current_version_name
+
+  schema_data = {
+    "Compute.Firmware" = jsonencode({
+      descriptorType = "enumstring"
+      source         = "IMAGE"
+      defaultValue   = "UEFI_64"
+      values         = ["UEFI_64"]
+    })
+  }
+}
+
 data "ct_config" "host" {
   strict = true
   content = templatefile("${path.module}/host.bu", {
@@ -140,13 +159,6 @@ resource "oci_core_instance" "host" {
     is_monitoring_disabled   = true
   }
 
-  # A QCOW2 import defaults to BIOS, which A1 (arm64) cannot boot.
-  launch_options {
-    firmware                = "UEFI_64"
-    boot_volume_type        = "PARAVIRTUALIZED"
-    network_type            = "PARAVIRTUALIZED"
-    remote_data_volume_type = "PARAVIRTUALIZED"
-  }
 
   preserve_boot_volume = false
 
@@ -157,7 +169,7 @@ resource "oci_core_instance" "host" {
   }
 
   # The Talos node must shrink before the host fits in the A1 free quota.
-  depends_on = [oci_core_shape_management.fcos_a1, oci_core_instance.node]
+  depends_on = [oci_core_shape_management.fcos_a1, oci_core_compute_image_capability_schema.fcos, oci_core_instance.node]
 }
 
 data "oci_core_vnic_attachments" "host" {
