@@ -123,3 +123,15 @@ variable "host_boot_volume_gbs" {
   type        = number
   default     = 50
 }
+
+variable "host_secrets" {
+  description = "Vault secrets the container host reads, each stored as oci-host-<name>."
+  type        = list(string)
+  default = [
+    "netbird-auth-secret",
+    "netbird-store-encryption-key",
+    "netbird-session-cookie-key",
+    "netbird-owner-email",
+    "netbird-owner-password",
+  ]
+}
