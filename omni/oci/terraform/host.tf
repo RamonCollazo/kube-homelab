@@ -140,6 +140,14 @@ resource "oci_core_instance" "host" {
     is_monitoring_disabled   = true
   }
 
+  # A QCOW2 import defaults to BIOS, which A1 (arm64) cannot boot.
+  launch_options {
+    firmware                = "UEFI_64"
+    boot_volume_type        = "PARAVIRTUALIZED"
+    network_type            = "PARAVIRTUALIZED"
+    remote_data_volume_type = "PARAVIRTUALIZED"
+  }
+
   preserve_boot_volume = false
 
   # Ignition runs on first boot only and Zincati updates FCOS in place, so neither a newer image
