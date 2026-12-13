@@ -5,7 +5,8 @@ Single-node Talos cluster on Oracle Cloud Always Free (VM.Standard.A1.Flex, arm6
 | Path | Holds |
 |---|---|
 | `build-image.sh` | Builds the Talos `oracle-arm64` image with Omni join kernel args, as an `.oci` archive |
-| `terraform/` | VCN, subnet, security list, image and state buckets, image import, the instance, the data volume |
+| `fetch-fcos.sh` | Downloads and verifies the Fedora CoreOS `oraclecloud` aarch64 image for the container host |
+| `terraform/` | VCN, subnet, security list, image and state buckets, image imports, the Talos instance and data volume, the container host, its security group and reserved IP |
 | `cluster-template.yaml`, `patches/` | Omni cluster template, applied once the machine has joined |
 
 ## Outside the repo
@@ -47,3 +48,32 @@ EPHEMERAL already fills it, and the kubelet sees `/var/mnt` read-only except for
 Boot and data volume together use 150 of the 200 GB Always Free block storage.
 
 Once the cluster runs, the state moves to the `homelab-oci-tfstate` bucket.
+
+## Container host (Fedora CoreOS)
+
+A second A1 instance, `homelab-oci-host`, runs Fedora CoreOS (stable, aarch64) for self-hosted
+NetBird and Omni. It replaces the Talos node, which is deleted once its apps run on staging.
+
+- Image: `./fetch-fcos.sh [stream]` downloads Fedora's `oraclecloud` aarch64 build, checks both
+  checksums from the stream metadata and prints the `.qcow2` path. Terraform uploads and imports it
+  and marks it compatible with `VM.Standard.A1.Flex`. A newer image never replaces the host: Zincati
+  updates it in place, in a Sunday 09:00 UTC window.
+- Ignition comes from `terraform/host.bu` (Butane 1.5.0, rendered by the `poseidon/ct` provider).
+  It runs on first boot only; later edits do not touch a running host.
+- Public IP: a reserved IP (`oci_core_public_ip.host`, `prevent_destroy`). The VNIC has no ephemeral IP.
+- Firewall: network security group `homelab-oci-host`. SSH (`host_ssh_cidrs`) is open until the host
+  is on NetBird; then set it to `[]`. The subnet security list still opens the UniFi ports to every
+  instance in the subnet until the Talos node goes.
+- Free tier: A1 is 4 OCPU / 24 GB across all instances and block storage is 200 GB. The host takes
+  2 / 12 and 50 GB, so **the Talos node must be at 2 / 12 before the first apply** (it is at 4 / 24),
+  or the launch fails with `QuotaExceeded`. Boot 100 + data 50 + host 50 = 200 GB.
+
+```sh
+./fetch-fcos.sh stable
+cd terraform
+terraform apply -var-file="$HOME/.local/share/homelab-oci/terraform.tfvars" \
+  -var image_file="$(cat ~/.local/share/homelab-oci/last-image)" \
+  -var fcos_image_file=<qcow2 path>
+```
+
+`terraform.tfvars` also holds `ssh_authorized_keys`.
