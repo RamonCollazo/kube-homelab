@@ -51,4 +51,8 @@ data:
         service: http://jellyfin.jellyfin.svc.cluster.local:8096
       - hostname: obsidian.raymondcollazo.com
         service: http://livesync-svc-couchdb.obsidian-livesync.svc.cluster.local:5984
+      - hostname: smartrenergy.com
+        service: http://wordpress-smartrenergy-svc.wordpress-smartrenergy.svc.cluster.local:80
+      - hostname: wordpress-test.collazoirizarry.xyz
+        service: http://wordpress-capstone-svc.wordpress-capstone.svc.cluster.local:80
       - service: http_status:404

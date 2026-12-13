@@ -11,6 +11,7 @@ resources:
   - ./gateway-api/
   - ./kagent/
   - ./kubevirt/
+  - ./mariadb/
   - ./metrics-server/
   - ./netbird/
   - ./nvidia-device-plugin/
