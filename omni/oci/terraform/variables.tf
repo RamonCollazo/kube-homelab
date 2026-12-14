@@ -81,12 +81,7 @@ variable "data_volume_gbs" {
 variable "host_secrets" {
   description = "Vault secrets, each stored as oci-host-<name>. The values are set out of band."
   type        = list(string)
-  default = [
-    "authentik-secret-key",
-    "authentik-postgres-password",
-    "authentik-akadmin-password",
-    "authentik-home-source-secret",
-  ]
+  default     = []
 }
 
 variable "reserved_private_ip" {
