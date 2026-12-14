@@ -8,5 +8,5 @@ Type=oneshot
 EnvironmentFile=/etc/oci-host/host.env
 ExecStartPre=/usr/bin/install -d -m 0755 /var/lib/oci-host
 ExecStart=/usr/local/bin/oci-host-fetch
-ExecStart=/var/lib/oci-host/src/deploy.sh
+ExecStart=/usr/bin/bash /var/lib/oci-host/src/deploy.sh
 TimeoutStartSec=900
