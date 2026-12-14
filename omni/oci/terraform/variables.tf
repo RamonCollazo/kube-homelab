@@ -82,11 +82,6 @@ variable "host_secrets" {
   description = "Vault secrets, each stored as oci-host-<name>. The values are set out of band."
   type        = list(string)
   default = [
-    "netbird-auth-secret",
-    "netbird-store-encryption-key",
-    "netbird-session-cookie-key",
-    "netbird-owner-email",
-    "netbird-owner-password",
     "authentik-secret-key",
     "authentik-postgres-password",
     "authentik-akadmin-password",

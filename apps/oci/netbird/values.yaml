@@ -42,6 +42,9 @@ backend:
             - https://netbird.raymondcollazo.com/nb-silent-auth
           dashboardPostLogoutRedirectURIs:
             - https://netbird.raymondcollazo.com/
+        reverseProxy:
+          trustedPeers:
+            - 10.244.0.26/32
     signal:
       resources:
         requests:
