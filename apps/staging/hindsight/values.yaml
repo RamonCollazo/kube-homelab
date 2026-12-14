@@ -22,6 +22,7 @@ api:
       cpu: 250m
       memory: 1536Mi
     limits:
+      cpu: "4"
       memory: 4Gi
   persistence:
     modelCache:
@@ -46,6 +47,7 @@ api:
     HINDSIGHT_API_LLM_1_EXTRA_BODY: '{}'
     HINDSIGHT_API_LLM_1_MAX_RETRIES: "3"
     HINDSIGHT_API_LLM_STRATEGY: '{"mode":"failover"}'
+    HINDSIGHT_API_RERANKER_MAX_CANDIDATES_MID: "24"
 
 controlPlane:
   resources:
