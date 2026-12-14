@@ -1,5 +1,0 @@
-[Network]
-NetworkName=edge
-Subnet=10.89.10.0/24
-Gateway=10.89.10.1
-IPRange=10.89.10.128/25
