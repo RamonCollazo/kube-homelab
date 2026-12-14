@@ -42,9 +42,20 @@ backend:
             - https://netbird.raymondcollazo.com/nb-silent-auth
           dashboardPostLogoutRedirectURIs:
             - https://netbird.raymondcollazo.com/
+          staticConnectors:
+            - type: authentik
+              id: authentik
+              name: Authentik
+              config:
+                issuer: https://auth.raymondcollazo.com/application/o/netbird/
+                clientID: netbird
+                clientSecret: '{{ .NB_AUTHENTIK_CLIENT_SECRET }}'
+                redirectURI: https://netbird.raymondcollazo.com/oauth2/callback
         reverseProxy:
           trustedPeers:
             - 10.244.0.26/32
+      envFromSecret:
+        NB_AUTHENTIK_CLIENT_SECRET: netbird-authentik/client-secret
     signal:
       resources:
         requests:
