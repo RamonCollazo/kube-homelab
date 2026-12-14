@@ -10,6 +10,7 @@ Exec=worker
 Network=authentik.network
 Volume=authentik-data.volume:/data
 Secret=authentik-config,type=mount,target=/etc/authentik/config.d/secrets.yml
+Secret=authentik-akadmin-password,type=env,target=AUTHENTIK_BOOTSTRAP_PASSWORD
 Secret=authentik-home-source-secret,type=env,target=HOME_SOURCE_CLIENT_SECRET
 Volume=/var/lib/oci-host/apps/authentik/blueprints:/blueprints/custom:ro,z
 ShmSize=512m

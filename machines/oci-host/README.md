@@ -95,5 +95,7 @@ The OCI network security group in `host.tf` admits 22/tcp (until NetBird access 
 - The secret key and database password come from Vault through `config.vault.yaml`, mounted
   in `/etc/authentik/config.d/`, and `postgres-password.vault.txt` for `POSTGRES_PASSWORD_FILE`.
 - `akadmin` is the local break-glass admin; its password is the Vault secret
-  `oci-host-authentik-akadmin-password`. The staging Authentik is federated in as a login
-  source, so day-to-day logins use the home accounts.
+  `oci-host-authentik-akadmin-password`, passed as `AUTHENTIK_BOOTSTRAP_PASSWORD`. With it and
+  `web.base_url` set, a fresh volume completes initial setup on first start; skipping the
+  setup flow without them leaves `/` redirecting to a locked `/setup`. The staging Authentik
+  is federated in as a login source, so day-to-day logins use the home accounts.

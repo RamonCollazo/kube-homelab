@@ -1,4 +1,6 @@
 secret_key: "{{secret:authentik-secret-key}}"
+web:
+  base_url: https://sso.raymondcollazo.com
 postgresql:
   host: authentik-postgresql
   name: authentik

@@ -11,6 +11,7 @@ Network=edge.network
 Network=authentik.network
 Volume=authentik-data.volume:/data
 Secret=authentik-config,type=mount,target=/etc/authentik/config.d/secrets.yml
+Secret=authentik-akadmin-password,type=env,target=AUTHENTIK_BOOTSTRAP_PASSWORD
 ShmSize=512m
 
 [Service]
