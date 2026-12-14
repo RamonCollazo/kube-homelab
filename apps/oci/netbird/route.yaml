@@ -1,0 +1,74 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: netbird
+  namespace: netbird
+spec:
+  parentRefs:
+    - name: https-gateway
+      namespace: public-gateway
+      sectionName: netbird-https
+  hostnames:
+    - netbird.raymondcollazo.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+        - path:
+            type: PathPrefix
+            value: /oauth2
+      backendRefs:
+        - name: netbird-management-http
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /management.ManagementService
+        - path:
+            type: PathPrefix
+            value: /management.ProxyService
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: netbird-management-grpc
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ws-proxy/management
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: netbird-management-http
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /signalexchange.SignalExchange
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: netbird-signal-grpc
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ws-proxy/signal
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: netbird-signal-http
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /relay
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: netbird-relay
+          port: 33080
+    - backendRefs:
+        - name: netbird-dashboard
+          port: 80

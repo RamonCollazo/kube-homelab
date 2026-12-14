@@ -1,0 +1,71 @@
+dashboard:
+  config:
+    api:
+      httpEndpoint: https://netbird.raymondcollazo.com
+      grpcEndpoint: https://netbird.raymondcollazo.com
+    auth:
+      authority: https://netbird.raymondcollazo.com/oauth2
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+
+backend:
+  split:
+    management:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      persistence:
+        size: 1Gi
+      config:
+        stuns:
+          - proto: udp
+            uri: stun:netbird.raymondcollazo.com:3478
+        relay:
+          addresses:
+            - rels://netbird.raymondcollazo.com:443
+        signal:
+          proto: https
+          uri: netbird.raymondcollazo.com:443
+        dataStoreEncryptionKeyRef:
+          name: netbird-credentials
+          key: datastore-encryption-key
+        embeddedIdp:
+          issuer: https://netbird.raymondcollazo.com/oauth2
+          sessionCookieEncryptionKeyRef:
+            name: netbird-credentials
+            key: idp-session-cookie-encryption-key
+          dashboardRedirectURIs:
+            - https://netbird.raymondcollazo.com/nb-auth
+            - https://netbird.raymondcollazo.com/nb-silent-auth
+          dashboardPostLogoutRedirectURIs:
+            - https://netbird.raymondcollazo.com/
+          owner:
+            email: admin@raymondcollazo.com
+            passwordRef:
+              name: netbird-credentials
+              key: owner-password-hash
+    signal:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+    relay:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      config:
+        exposedAddress: rels://netbird.raymondcollazo.com:443
+        authSecretRef:
+          name: netbird-credentials
+          key: relay-auth-secret
+        stun:
+          enabled: true
+      stunService:
+        enabled: true
+        type: ClusterIP
+        externalIPs:
+          - 10.70.0.50
