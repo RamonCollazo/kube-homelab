@@ -46,6 +46,9 @@ envoy:
         - SYS_ADMIN
 operator:
   replicas: 1
+  rollOutPods: true
 hubble:
   relay:
     enabled: true
+extraConfig:
+  proxy-stream-idle-timeout-seconds: "3600"
