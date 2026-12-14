@@ -64,7 +64,8 @@ sudo ./deploy/bootstrap.sh "$(terraform -chdir=omni/oci/terraform output -raw ho
 ```
 
 It records the vault OCID in `/etc/oci-host/host.env`, installs the fetch script and enables
-the timer.
+the timer. Rerun it after changing anything under `deploy/`: the timer updates apps, not itself.
+
 ## Exposure
 
 The OCI network security group in `host.tf` admits 22/tcp (until NetBird access works),
