@@ -6,10 +6,6 @@ terraform {
       source  = "oracle/oci"
       version = "~> 9.15"
     }
-    ct = {
-      source  = "poseidon/ct"
-      version = "~> 0.14"
-    }
   }
 
   backend "local" {}
