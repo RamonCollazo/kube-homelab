@@ -73,7 +73,7 @@ for app in "$SRC"/apps/*/; do
         echo "cannot render $base, leaving $name unchanged" >&2
         exit 1
       fi
-      printf '%s\n' "$rendered" | podman secret create --replace "$name-${base%%.vault.*}" - >/dev/null
+      printf '%s' "$rendered" | podman secret create --replace "$name-${base%%.vault.*}" - >/dev/null
     fi
   done
 

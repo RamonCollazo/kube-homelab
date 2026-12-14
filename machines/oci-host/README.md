@@ -48,7 +48,8 @@ oci vault secret update-base64 --secret-id <secret OCID> \
 
 An app ships `<file>.vault.<ext>` templates whose values are `"{{secret:<name>}}"`, each inside a
 double-quoted YAML string (a plain-text template such as `postgres-password.vault.txt` works
-too, for values without `"` or `\`). `deploy.sh` reads every referenced secret with the OCI CLI
+too, for values without `"` or `\`; rendered without a trailing newline, so one can feed a
+`type=env` Podman secret). `deploy.sh` reads every referenced secret with the OCI CLI
 container and the host's own identity (instance principal: the `oci-host` dynamic group matches
 instances tagged `homelab.role = container-host`, and may read only `oci-host-*` secrets),
 renders the file and stores it as the Podman secret `<app>-<file>`. A secret still holding the

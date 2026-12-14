@@ -136,5 +136,6 @@ variable "host_secrets" {
     "authentik-secret-key",
     "authentik-postgres-password",
     "authentik-akadmin-password",
+    "authentik-home-source-secret",
   ]
 }

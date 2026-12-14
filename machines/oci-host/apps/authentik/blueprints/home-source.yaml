@@ -1,0 +1,23 @@
+version: 1
+metadata:
+  name: oci-host home authentik source
+entries:
+  - model: authentik_sources_oauth.oauthsource
+    id: source
+    identifiers:
+      slug: home
+    attrs:
+      name: Home Authentik
+      provider_type: openidconnect
+      consumer_key: oci-authentik
+      consumer_secret: !Env HOME_SOURCE_CLIENT_SECRET
+      oidc_well_known_url: https://auth.raymondcollazo.com/application/o/oci-authentik/.well-known/openid-configuration
+      authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
+      enrollment_flow: !Find [authentik_flows.flow, [slug, default-source-enrollment]]
+      user_matching_mode: identifier
+  - model: authentik_stages_identification.identificationstage
+    identifiers:
+      name: default-authentication-identification
+    attrs:
+      sources:
+        - !KeyOf source
