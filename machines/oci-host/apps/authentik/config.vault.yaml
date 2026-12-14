@@ -1,0 +1,6 @@
+secret_key: "{{secret:authentik-secret-key}}"
+postgresql:
+  host: authentik-postgresql
+  name: authentik
+  user: authentik
+  password: "{{secret:authentik-postgres-password}}"

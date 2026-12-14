@@ -1,0 +1,20 @@
+[Unit]
+Description=Authentik worker
+Requires=authentik-postgresql.service
+After=authentik-postgresql.service
+
+[Container]
+Image=ghcr.io/goauthentik/server:2026.11.0
+ContainerName=authentik-worker
+Exec=worker
+Network=authentik.network
+Volume=authentik-data.volume:/data
+Secret=authentik-config,type=mount,target=/etc/authentik/config.d/secrets.yml
+ShmSize=512m
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

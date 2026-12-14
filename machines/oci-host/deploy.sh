@@ -62,6 +62,8 @@ for app in "$SRC"/apps/*/; do
 
   if [ -f "${app}routes.yaml" ]; then
     install -m 0644 "${app}routes.yaml" "$ROUTES/$name.yaml"
+    # Traefik relabels this mount only when it starts; a file written later must be labelled here.
+    chcon -t container_file_t "$ROUTES/$name.yaml"
   fi
 
   for template in "$app"*.vault.*; do

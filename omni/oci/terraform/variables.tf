@@ -133,5 +133,8 @@ variable "host_secrets" {
     "netbird-session-cookie-key",
     "netbird-owner-email",
     "netbird-owner-password",
+    "authentik-secret-key",
+    "authentik-postgres-password",
+    "authentik-akadmin-password",
   ]
 }

@@ -1,0 +1,21 @@
+[Unit]
+Description=Authentik server
+Requires=authentik-postgresql.service
+After=authentik-postgresql.service
+
+[Container]
+Image=ghcr.io/goauthentik/server:2026.11.0
+ContainerName=authentik-server
+Exec=server
+Network=edge.network
+Network=authentik.network
+Volume=authentik-data.volume:/data
+Secret=authentik-config,type=mount,target=/etc/authentik/config.d/secrets.yml
+ShmSize=512m
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

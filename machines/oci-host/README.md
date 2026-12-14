@@ -13,7 +13,8 @@ machines/oci-host/
 ├── deploy/               bootstrap, fetch script, systemd service and timer
 └── apps/
     ├── traefik/          TLS (Let's Encrypt TLS-ALPN-01), routes from a file provider
-    └── netbird/          self-hosted NetBird: combined server and dashboard
+    ├── netbird/          self-hosted NetBird: combined server and dashboard
+    └── authentik/        Authentik (server, worker, PostgreSQL), the edge identity provider
 ```
 
 ## Continuous deployment
@@ -46,7 +47,8 @@ oci vault secret update-base64 --secret-id <secret OCID> \
 ```
 
 An app ships `<file>.vault.<ext>` templates whose values are `"{{secret:<name>}}"`, each inside a
-double-quoted YAML string. `deploy.sh` reads every referenced secret with the OCI CLI
+double-quoted YAML string (a plain-text template such as `postgres-password.vault.txt` works
+too, for values without `"` or `\`). `deploy.sh` reads every referenced secret with the OCI CLI
 container and the host's own identity (instance principal: the `oci-host` dynamic group matches
 instances tagged `homelab.role = container-host`, and may read only `oci-host-*` secrets),
 renders the file and stores it as the Podman secret `<app>-<file>`. A secret still holding the
@@ -81,3 +83,16 @@ The OCI network security group in `host.tf` admits 22/tcp (until NetBird access 
   or the dashboard's first visitor becomes the owner.
 - `store.encryptionKey` cannot be recovered if lost. Its Vault secret is the only copy;
   OCI schedules secret deletion with a waiting period, so a deletion can still be cancelled.
+
+## Authentik
+
+- `https://sso.raymondcollazo.com`, the identity provider for services on this host
+  (NetBird, later Omni). It runs here, not at home, so logins keep working when home is down.
+- The compose setup from the Authentik docs as Quadlets: PostgreSQL on the `authentik`
+  network only, the server on `authentik` and `edge`, the worker on `authentik`. No Docker
+  socket: outposts, if ever needed, are deployed by hand.
+- The secret key and database password come from Vault through `config.vault.yaml`, mounted
+  in `/etc/authentik/config.d/`, and `postgres-password.vault.txt` for `POSTGRES_PASSWORD_FILE`.
+- `akadmin` is the local break-glass admin; its password is the Vault secret
+  `oci-host-authentik-akadmin-password`. The staging Authentik is federated in as a login
+  source, so day-to-day logins use the home accounts.

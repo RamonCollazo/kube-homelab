@@ -1,0 +1,13 @@
+http:
+  routers:
+    authentik:
+      rule: Host(`sso.raymondcollazo.com`)
+      entryPoints: [websecure]
+      service: authentik
+      tls:
+        certResolver: letsencrypt
+  services:
+    authentik:
+      loadBalancer:
+        servers:
+          - url: http://authentik-server:9000

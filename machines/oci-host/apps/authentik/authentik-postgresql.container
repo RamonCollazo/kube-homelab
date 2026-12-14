@@ -1,0 +1,21 @@
+[Unit]
+Description=Authentik PostgreSQL
+
+[Container]
+Image=docker.io/library/postgres:16-alpine
+ContainerName=authentik-postgresql
+Network=authentik.network
+Volume=authentik-db.volume:/var/lib/postgresql/data
+Environment=POSTGRES_DB=authentik POSTGRES_USER=authentik POSTGRES_PASSWORD_FILE=/run/secrets/postgres-password
+Secret=authentik-postgres-password,type=mount,target=/run/secrets/postgres-password
+HealthCmd=pg_isready -d authentik -U authentik
+HealthInterval=30s
+HealthStartPeriod=20s
+Notify=healthy
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
