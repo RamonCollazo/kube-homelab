@@ -42,11 +42,6 @@ backend:
             - https://netbird.raymondcollazo.com/nb-silent-auth
           dashboardPostLogoutRedirectURIs:
             - https://netbird.raymondcollazo.com/
-          owner:
-            email: admin@raymondcollazo.com
-            passwordRef:
-              name: netbird-credentials
-              key: owner-password-hash
     signal:
       resources:
         requests:
