@@ -7,6 +7,34 @@ metadata:
 spec:
   gatewayClassName: cilium
   listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.collazoirizarry.xyz"
+      tls:
+        certificateRefs:
+          - kind: Secret
+            name: public-gateway-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              public-gateway: "true"
+    - name: smartrenergy-https
+      protocol: HTTPS
+      port: 443
+      hostname: "smartrenergy.com"
+      tls:
+        certificateRefs:
+          - kind: Secret
+            name: smartrenergy-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              public-gateway: "true"
     - name: unifi-https
       protocol: HTTPS
       port: 443
