@@ -15,6 +15,7 @@ entries:
       authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
       enrollment_flow: !Find [authentik_flows.flow, [slug, default-source-enrollment]]
       user_matching_mode: identifier
+      group_matching_mode: name_link
   - model: authentik_stages_identification.identificationstage
     identifiers:
       name: default-authentication-identification
