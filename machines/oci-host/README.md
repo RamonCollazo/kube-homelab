@@ -74,8 +74,10 @@ The OCI network security group in `host.tf` admits 22/tcp (until NetBird access 
 ## NetBird
 
 - Dashboard and API: `https://netbird.raymondcollazo.com`
-- The initial owner account comes from `auth.owner` in `apps/netbird/config.vault.yaml`
-  and is created on first start only. Change its password and enable TOTP after the first
-  login.
+- The config has no `auth.owner`. NetBird passes `auth.owner.password` to its embedded Dex as
+  a bcrypt hash, not a password, and rewrites the stored owner from it on every start, which
+  would undo any password change made in the dashboard. The owner account already exists in
+  `idp.db`. On a fresh data volume, add a bcrypt-hashed `auth.owner` for the first start only,
+  or the dashboard's first visitor becomes the owner.
 - `store.encryptionKey` cannot be recovered if lost. Its Vault secret is the only copy;
   OCI schedules secret deletion with a waiting period, so a deletion can still be cancelled.

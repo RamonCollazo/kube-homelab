@@ -19,9 +19,6 @@ server:
       - https://netbird.raymondcollazo.com/nb-silent-auth
     cliRedirectURIs:
       - http://localhost:53000/
-    owner:
-      email: "{{secret:netbird-owner-email}}"
-      password: "{{secret:netbird-owner-password}}"
   reverseProxy:
     trustedHTTPProxies:
       - 10.89.10.2/32
