@@ -25,3 +25,17 @@ spec:
     name: clusterissuer-oci
     kind: ClusterIssuer
     group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: netbird-cert
+  namespace: public-gateway
+spec:
+  secretName: netbird-tls
+  dnsNames:
+    - "netbird.raymondcollazo.com"
+  issuerRef:
+    name: clusterissuer-oci
+    kind: ClusterIssuer
+    group: cert-manager.io
