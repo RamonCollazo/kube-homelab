@@ -9,7 +9,9 @@ approvals:
   unattended_mode: deny
   approvers: []
   deny:
-    - '*hermes-managed*'
+    - '*/etc/hermes-managed*'
+    - '*hermes-managed/*'
+    - '*hermes_managed_dir*'
     - '*/proc/*/environ*'
 command_allowlist:
   - git push to main/master (default branch)
