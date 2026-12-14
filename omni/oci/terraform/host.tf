@@ -159,13 +159,14 @@ resource "oci_core_instance" "host" {
     is_monitoring_disabled   = true
   }
 
+  defined_tags = { "homelab.role" = "container-host" }
 
   preserve_boot_volume = false
 
   # Ignition runs on first boot only and Zincati updates FCOS in place, so neither a newer image
   # nor an edited Butane config may replace the host.
   lifecycle {
-    ignore_changes = [source_details[0].source_id, metadata]
+    ignore_changes = [source_details[0].source_id, metadata, defined_tags["Oracle-Tags.CreatedBy"], defined_tags["Oracle-Tags.CreatedOn"]]
   }
 
   # The Talos node must shrink before the host fits in the A1 free quota.

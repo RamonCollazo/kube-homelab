@@ -33,3 +33,7 @@ output "host_private_ip" {
 output "fcos_image_name" {
   value = oci_core_image.fcos.display_name
 }
+
+output "host_vault_id" {
+  value = oci_kms_vault.host.id
+}
