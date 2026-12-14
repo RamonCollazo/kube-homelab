@@ -5,6 +5,7 @@ resources:
   - ../../base/netbird/
   - ./secrets.yaml
   - ./route.yaml
+  - ./secrets-authentik.yaml
 configurations:
   - kustomizeconfig.yaml
 configMapGenerator:
