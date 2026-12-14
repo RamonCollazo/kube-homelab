@@ -136,7 +136,7 @@ Applications running on `homelab-oci` (single Talos node on OCI Always Free), re
 | | Name | Description |
 | :---: | :--- | :--- |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/unifi.png" height="40"/> | **Unifi Network Application** | Manages and monitors Unifi network devices at home over a direct public IP (bypasses CGNAT), backed by the MongoDB operator. |
-| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wordpress.png" height="40"/> | **WordPress** | Three always-on WordPress sites (capstone, smartrenergy, sietejoyeria) on the MariaDB operator. |
+| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wordpress.png" height="40"/> | **WordPress** | Two always-on WordPress sites (smartrenergy, sietejoyeria) on the MariaDB operator. |
 
 ### Infrastructure
 
