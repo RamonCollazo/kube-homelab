@@ -2,7 +2,7 @@
 Description=NetBird dashboard
 
 [Container]
-Image=docker.io/netbirdio/dashboard:v2.101.0
+Image=docker.io/netbirdio/dashboard:v2.102.1
 ContainerName=netbird-dashboard
 Network=edge.network
 EnvironmentFile=/var/lib/oci-host/apps/netbird/dashboard.env
