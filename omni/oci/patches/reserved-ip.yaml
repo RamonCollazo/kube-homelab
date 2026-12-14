@@ -1,14 +1,15 @@
-machine:
-  kubelet:
-    nodeIP:
-      validSubnets:
-        - 10.70.0.0/24
-        - "!10.70.0.50/32"
 cluster:
   etcd:
     advertisedSubnets:
       - 10.70.0.0/24
       - "!10.70.0.50/32"
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+  validSubnets:
+    - 10.70.0.0/24
+    - "!10.70.0.50/32"
 ---
 apiVersion: v1alpha1
 kind: LinkConfig
