@@ -46,18 +46,11 @@ spec:
               value: ":8080"
             - name: NB_PROXY_TRUSTED_PROXIES
               value: 10.244.0.26/32
-            - name: NB_PROXY_WG_PORT
-              value: "51820"
-            - name: NB_PROXY_EXTERNAL_IP_MAP
-              value: 147.224.152.13
           ports:
             - name: https
               containerPort: 8443
             - name: health
               containerPort: 8080
-            - name: wireguard
-              containerPort: 51820
-              protocol: UDP
           startupProbe:
             httpGet:
               path: /healthz/startup
@@ -163,19 +156,3 @@ spec:
         kind: ConfigMap
         name: isrg-roots
     hostname: proxy.raymondcollazo.com
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: netbird-proxy-wireguard
-spec:
-  type: ClusterIP
-  externalIPs:
-    - 10.70.0.50
-  selector:
-    app.kubernetes.io/name: netbird-proxy
-  ports:
-    - name: wireguard
-      port: 51820
-      targetPort: wireguard
-      protocol: UDP
