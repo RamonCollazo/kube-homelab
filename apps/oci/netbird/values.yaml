@@ -9,7 +9,6 @@ dashboard:
     requests:
       cpu: 10m
       memory: 32Mi
-
 backend:
   split:
     management:
@@ -30,12 +29,12 @@ backend:
           proto: https
           uri: netbird.raymondcollazo.com:443
         dataStoreEncryptionKeyRef:
-          name: netbird-credentials
+          name: netbird-backend
           key: datastore-encryption-key
         embeddedIdp:
           issuer: https://netbird.raymondcollazo.com/oauth2
           sessionCookieEncryptionKeyRef:
-            name: netbird-credentials
+            name: netbird-backend
             key: idp-session-cookie-encryption-key
           dashboardRedirectURIs:
             - https://netbird.raymondcollazo.com/nb-auth
@@ -55,9 +54,20 @@ backend:
           trustedPeers:
             - 10.244.0.26/32
       envFromSecret:
-        NB_AUTHENTIK_CLIENT_SECRET: netbird-authentik/client-secret
+        NB_AUTHENTIK_CLIENT_SECRET: netbird-backend/authentik-client-secret
       env:
         NB_MCP_ENABLED: "true"
+      volumes:
+        - name: netbird-backend-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: netbird-backend
+      volumeMounts:
+        - name: netbird-backend-secrets
+          mountPath: /run/secrets/netbird-backend
+          readOnly: true
     signal:
       resources:
         requests:
@@ -71,7 +81,7 @@ backend:
       config:
         exposedAddress: rels://netbird.raymondcollazo.com:443
         authSecretRef:
-          name: netbird-credentials
+          name: netbird-backend
           key: relay-auth-secret
         stun:
           enabled: true
@@ -80,3 +90,14 @@ backend:
         type: ClusterIP
         externalIPs:
           - 10.70.0.50
+      volumes:
+        - name: netbird-backend-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: netbird-backend
+      volumeMounts:
+        - name: netbird-backend-secrets
+          mountPath: /run/secrets/netbird-backend
+          readOnly: true
