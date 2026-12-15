@@ -8,3 +8,4 @@ resources:
   - ./mariadb/
   - ./mongodb/
   - ./reloader/
+  - ./secrets-store-csi/

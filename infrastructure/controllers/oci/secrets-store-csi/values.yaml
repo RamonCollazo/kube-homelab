@@ -1,0 +1,16 @@
+provider:
+  oci:
+    auth:
+      types:
+        instance:
+          enabled: true
+        user:
+          enabled: false
+        workload:
+          enabled: false
+secrets-store-csi-driver:
+  install: true
+  syncSecret:
+    enabled: true
+  enableSecretRotation: true
+  rotationPollInterval: 2m
