@@ -46,12 +46,12 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 ├── apps/
 │   ├── base/          # App HelmRelease + HelmRepository definitions
 │   ├── staging/       # Staging overlays: secrets, DB clusters, Valkey, routes, values
-│   └── oci/           # OCI overlays: WordPress sites and the Unifi Network Application
+│   └── oci/           # OCI overlays: NetBird server and reverse proxy, WordPress sites, Unifi
 ├── infrastructure/
 │   ├── controllers/
 │   │   ├── base/      # Shared operators (Cilium, CNPG, Rook-Ceph, cert-manager, etc.)
 │   │   ├── staging/   # Staging-specific controller overrides
-│   │   └── oci/       # OCI-specific controllers (local-path, MariaDB, MongoDB, etc.)
+│   │   └── oci/       # OCI-specific controllers (local-path, MariaDB, MongoDB, Secrets Store CSI, etc.)
 │   └── configs/
 │       ├── staging/   # Staging cluster config (gateway, OpenBao, etc.)
 │       └── oci/       # OCI cluster config (gateway, TLS)
@@ -135,6 +135,7 @@ Applications running on `homelab-oci` (single Talos node on OCI Always Free), re
 
 | | Name | Description |
 | :---: | :--- | :--- |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netbird.png" height="40"/> | **NetBird** | Self-hosted NetBird server (management, signal, relay, dashboard) with Authentik login, plus the NetBird reverse proxy that publishes the home cluster's public apps. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/unifi.png" height="40"/> | **Unifi Network Application** | Manages and monitors Unifi network devices at home over a direct public IP (bypasses CGNAT), backed by the MongoDB operator. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wordpress.png" height="40"/> | **WordPress** | Two always-on WordPress sites (smartrenergy, sietejoyeria) on the MariaDB operator. |
 
@@ -158,9 +159,10 @@ These are the essential cluster-wide services and operators that enable the enti
 | <img src="https://cdn.brandfetch.io/idY88QL3WO/w/150/h/40/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1766799454821" width="64"/> | **smartctl-exporter** | Monitoring/Observability | Exports NVMe/disk SMART health metrics to Prometheus. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cilium.png" height="40"/> | **Hubble UI** | Monitoring/Observability | Visualizes Cilium network flows between workloads. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kubernetes.png" height="40"/> | **metrics-server** | Monitoring/Observability | Resource metrics for `kubectl top` and autoscaling. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netbird.png" height="40"/> | **NetBird** | Networking | WireGuard-based mesh VPN with in-cluster routing peers, managed by the NetBird operator, for private access to the cluster network, and its reverse proxy (on OCI) for the apps that are public. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netbird.png" height="40"/> | **NetBird** | Networking | WireGuard-based mesh VPN, self-hosted on the OCI cluster. On staging, the NetBird operator runs in-cluster routing peers that give private access to the cluster network and let the reverse proxy on OCI reach the public apps. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/authentik.png" height="40"/> | **Authentik** | Identity/Access | SSO/IdP for apps; OIDC/SAML providers with policy-driven access. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/openbao.png" height="40"/> | **OpenBao** | Secrets | Secrets manager whose secrets reach pods through the Secrets Store CSI driver. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/openbao.png" height="40"/> | **OpenBao** | Secrets | Secrets manager on the staging cluster whose secrets reach pods through the Secrets Store CSI driver. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kubernetes.png" height="40"/> | **Secrets Store CSI Driver** | Secrets | Delivers secrets to pods from OpenBao on staging and from OCI Vault on OCI, where it runs a multi-arch build of Oracle's provider for the arm64 node. |
 | <img src="https://github.com/agentgateway.png" height="40"/> | **agentgateway** | AI Gateway | Gateway for LLM and MCP traffic, with client authentication and policies. |
 | <img src="https://github.com/kagent-dev.png" height="40"/> | **kagent** | AI Agents | Kubernetes-native framework for running AI agents in the cluster. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rustfs.png" width="64"/> | **RustFS** | Storage | S3-compatible object storage for PostgreSQL backups, OpenBao snapshots, and application data. |
