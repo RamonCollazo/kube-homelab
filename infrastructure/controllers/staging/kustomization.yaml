@@ -5,7 +5,6 @@ resources:
   - ./authentik/
   - ./cert-manager/
   - ./cilium/
-  - ./cloudflared/
   - ./cloudnative-pg/
   - ../base/cnpg-barman-plugin/
   - ./gateway-api/
