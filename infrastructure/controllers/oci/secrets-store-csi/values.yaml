@@ -8,6 +8,8 @@ provider:
           enabled: false
         workload:
           enabled: false
+  image:
+    repository: ghcr.io/ramoncollazo/oci-secrets-store-csi-driver-provider
 secrets-store-csi-driver:
   install: true
   syncSecret:
