@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: netbird
-      version: 2.0.0-rc.5
+      version: 2.0.0
       sourceRef:
         kind: HelmRepository
         name: netbirdio
