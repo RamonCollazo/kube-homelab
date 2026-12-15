@@ -1,0 +1,138 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netbird-proxy
+  annotations:
+    secret.reloader.stakater.com/reload: netbird-proxy-tls,netbird-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: netbird-proxy
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: netbird-proxy
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: proxy
+          image: netbirdio/reverse-proxy:0.85.0
+          env:
+            - name: NB_PROXY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: netbird-proxy
+                  key: token
+            - name: NB_PROXY_DOMAIN
+              value: proxy.raymondcollazo.com
+            - name: NB_PROXY_MANAGEMENT_ADDRESS
+              value: http://netbird-management-grpc.netbird.svc.cluster.local:80
+            - name: NB_PROXY_ALLOW_INSECURE
+              value: "true"
+            - name: NB_PROXY_ADDRESS
+              value: ":8443"
+            - name: NB_PROXY_CERTIFICATE_DIRECTORY
+              value: /certs
+            - name: NB_PROXY_FORWARDED_PROTO
+              value: https
+            - name: NB_PROXY_HEALTH_ADDRESS
+              value: ":8080"
+          ports:
+            - name: https
+              containerPort: 8443
+            - name: health
+              containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /healthz/startup
+              port: health
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /healthz/ready
+              port: health
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz/live
+              port: health
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: certs
+              mountPath: /certs
+              readOnly: true
+            - name: data
+              mountPath: /var/lib/netbird
+            - name: secrets
+              mountPath: /run/secrets/netbird-proxy
+              readOnly: true
+      volumes:
+        - name: certs
+          secret:
+            secretName: netbird-proxy-tls
+        - name: data
+          emptyDir: {}
+        - name: secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: netbird-proxy
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: netbird-proxy
+spec:
+  selector:
+    app.kubernetes.io/name: netbird-proxy
+  ports:
+    - name: https
+      port: 8443
+      targetPort: https
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: netbird-proxy-cert
+spec:
+  secretName: netbird-proxy-tls
+  dnsNames:
+    - "*.raymondcollazo.com"
+  issuerRef:
+    name: clusterissuer-oci
+    kind: ClusterIssuer
+    group: cert-manager.io
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TLSRoute
+metadata:
+  name: netbird-proxy
+spec:
+  parentRefs:
+    - name: https-gateway
+      namespace: public-gateway
+      sectionName: raymondcollazo-passthrough
+  hostnames:
+    - "*.raymondcollazo.com"
+  rules:
+    - backendRefs:
+        - name: netbird-proxy
+          port: 8443
