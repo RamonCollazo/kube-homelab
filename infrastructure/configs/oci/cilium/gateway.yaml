@@ -73,18 +73,6 @@ spec:
           selector:
             matchLabels:
               public-gateway: "true"
-    - name: raymondcollazo-passthrough
-      protocol: TLS
-      port: 443
-      hostname: '*.raymondcollazo.com'
-      tls:
-        mode: Passthrough
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              public-gateway: "true"
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
