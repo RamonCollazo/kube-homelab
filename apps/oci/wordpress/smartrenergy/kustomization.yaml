@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../../base/wordpress/smartrenergy/
   - configmap.yaml
-  - secrets.yaml
+  - secrets-oci-vault.yaml
   - route.yaml
   - cronjob.yaml
 patches:
