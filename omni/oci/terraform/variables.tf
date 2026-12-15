@@ -81,7 +81,7 @@ variable "data_volume_gbs" {
 variable "cluster_secrets" {
   description = "Vault secrets the cluster reads through the Secrets Store CSI driver, each stored as oci-k8s-<name>. The values are set out of band."
   type        = list(string)
-  default     = ["netbird-proxy-token"]
+  default     = ["netbird-proxy-token", "netbird-datastore-encryption-key", "netbird-idp-session-cookie-key", "netbird-relay-auth-secret", "netbird-authentik-client-secret", "rustfs-backup-access-key-id", "rustfs-backup-secret-access-key", "unifi-mongodb-password", "wordpress-sietejoyeria-db-root-password", "wordpress-sietejoyeria-db-password", "wordpress-smartrenergy-db-root-password", "wordpress-smartrenergy-db-password", "cloudflare-api-token"]
 }
 
 variable "reserved_private_ip" {
