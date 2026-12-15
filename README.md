@@ -32,7 +32,7 @@ This repository manages **two clusters**, both reconciled by the same Flux GitOp
 | **Storage (CSI)** | **Rook-Ceph** | Provides highly available, distributed storage across my nodes. |
 | **Database** | **CloudNativePG** | Postgres operator for reliable, declarative PostgreSQL clusters, backed up to RustFS with the barman-cloud plugin. |
 | **Cache / Queue** | **Valkey** | Redis-compatible in-memory store for cache, queues, and sessions, one instance per app. |
-| **Zero Trust Access** | **Cloudflare Zero Trust** | Secure remote access/tunneling to internal services without exposing the network. |
+| **Public Access** | **NetBird Reverse Proxy** | Publishes home-cluster apps from the OCI cluster's gateway, reaching them over NetBird routing peers. |
 | **Identity & Access** | **Authentik** | SSO/IdP for centralized authentication and fine-grained authorization. |
 | **Secrets Management** | **SOPS** and **OpenBao** | SOPS encrypts secrets in Git with an Age key; OpenBao serves runtime secrets through the Secrets Store CSI driver. |
 | **TLS** | **cert-manager** | Automated certificate issuance and renewal. |
@@ -53,7 +53,7 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 │   │   ├── staging/   # Staging-specific controller overrides
 │   │   └── oci/       # OCI-specific controllers (local-path, MariaDB, MongoDB, etc.)
 │   └── configs/
-│       ├── staging/   # Staging cluster config (gateway, cloudflared, OpenBao, etc.)
+│       ├── staging/   # Staging cluster config (gateway, OpenBao, etc.)
 │       └── oci/       # OCI cluster config (gateway, TLS)
 ├── monitoring/
 │   └── controllers/
@@ -92,7 +92,7 @@ A hybrid architecture balancing a low-power control plane with dedicated worker 
 
 ### OCI Cluster (Oracle Cloud Always Free)
 
-A single-node cluster that works around CGNAT at home. It hosts applications that require direct public IP access (which Cloudflare tunnels cannot provide, e.g. UDP-based protocols) and services that must stay online independently of the home network.
+A single-node cluster that works around CGNAT at home. It hosts applications that require direct public IP access (e.g. UDP-based protocols), the NetBird reverse proxy that publishes the home cluster's apps, and services that must stay online independently of the home network.
 
 | Device | CPU & Memory | Storage | OS | Role |
 | :--- | :--- | :--- | :--- | :--- |
@@ -158,8 +158,7 @@ These are the essential cluster-wide services and operators that enable the enti
 | <img src="https://cdn.brandfetch.io/idY88QL3WO/w/150/h/40/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1766799454821" width="64"/> | **smartctl-exporter** | Monitoring/Observability | Exports NVMe/disk SMART health metrics to Prometheus. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cilium.png" height="40"/> | **Hubble UI** | Monitoring/Observability | Visualizes Cilium network flows between workloads. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kubernetes.png" height="40"/> | **metrics-server** | Monitoring/Observability | Resource metrics for `kubectl top` and autoscaling. |
-| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cloudflare.png" width="64"/> | **Cloudflare Zero Trust** | Networking/Security | Secure, identity-aware access to internal apps over Cloudflare Tunnels. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netbird.png" height="40"/> | **NetBird** | Networking | WireGuard-based mesh VPN with in-cluster routing peers, managed by the NetBird operator, for private access to the cluster network. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netbird.png" height="40"/> | **NetBird** | Networking | WireGuard-based mesh VPN with in-cluster routing peers, managed by the NetBird operator, for private access to the cluster network, and its reverse proxy (on OCI) for the apps that are public. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/authentik.png" height="40"/> | **Authentik** | Identity/Access | SSO/IdP for apps; OIDC/SAML providers with policy-driven access. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/openbao.png" height="40"/> | **OpenBao** | Secrets | Secrets manager whose secrets reach pods through the Secrets Store CSI driver. |
 | <img src="https://github.com/agentgateway.png" height="40"/> | **agentgateway** | AI Gateway | Gateway for LLM and MCP traffic, with client authentication and policies. |

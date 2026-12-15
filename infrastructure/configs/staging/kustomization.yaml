@@ -4,5 +4,4 @@ resources:
   - ./agentgateway/
   - ./cert-manager/
   - ./cilium/
-  - ./cloudflared/
   - ./openbao/
