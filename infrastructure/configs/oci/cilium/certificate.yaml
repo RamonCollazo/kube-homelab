@@ -53,3 +53,17 @@ spec:
     name: clusterissuer-oci
     kind: ClusterIssuer
     group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: raymondcollazo-wildcard-cert
+  namespace: public-gateway
+spec:
+  secretName: raymondcollazo-wildcard-tls
+  dnsNames:
+    - "*.raymondcollazo.com"
+  issuerRef:
+    name: clusterissuer-oci
+    kind: ClusterIssuer
+    group: cert-manager.io
