@@ -6,6 +6,8 @@ resources:
   - ./secrets.yaml
   - ./route.yaml
   - ./secrets-authentik.yaml
+  - ./proxy.yaml
+  - ./secretproviderclass-proxy.yaml
 configurations:
   - kustomizeconfig.yaml
 configMapGenerator:
