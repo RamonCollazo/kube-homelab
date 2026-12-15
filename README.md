@@ -65,7 +65,6 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 ├── clusters/
 │   ├── staging/       # Flux entrypoint for the staging cluster
 │   └── oci/           # Flux entrypoint for the oci cluster
-├── machines/          # Host-level Docker Compose apps outside Flux (self-hosted Omni)
 └── scripts/           # Repo tooling (SOPS encryption check, setup)
 ```
 

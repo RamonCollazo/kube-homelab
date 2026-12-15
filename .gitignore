@@ -10,8 +10,6 @@ omni/staging/patches/netbird-worker-patch.yaml
 # AI agent configs
 .kiro/
 # host-level compose app state, never committed
-machines/*/apps/*/certs/
-machines/*/apps/*/data/
 
 # Terraform for the OCI cluster: state and tfvars live outside the repo
 omni/oci/terraform/.terraform/
