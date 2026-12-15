@@ -44,6 +44,8 @@ spec:
               value: https
             - name: NB_PROXY_HEALTH_ADDRESS
               value: ":8080"
+            - name: NB_PROXY_TRUSTED_PROXIES
+              value: 10.244.0.26/32
           ports:
             - name: https
               containerPort: 8443
@@ -122,17 +124,35 @@ spec:
     group: cert-manager.io
 ---
 apiVersion: gateway.networking.k8s.io/v1
-kind: TLSRoute
+kind: HTTPRoute
 metadata:
   name: netbird-proxy
 spec:
   parentRefs:
     - name: https-gateway
       namespace: public-gateway
-      sectionName: raymondcollazo-passthrough
+      sectionName: raymondcollazo-wildcard
   hostnames:
     - "*.raymondcollazo.com"
   rules:
     - backendRefs:
         - name: netbird-proxy
           port: 8443
+      timeouts:
+        request: 0s
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: netbird-proxy
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: netbird-proxy
+  validation:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: isrg-roots
+    hostname: proxy.raymondcollazo.com

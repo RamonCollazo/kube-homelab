@@ -14,3 +14,8 @@ configMapGenerator:
   - name: netbird-values
     files:
       - values.yaml=values.yaml
+  - name: isrg-roots
+    files:
+      - ca.crt=files/isrg-roots.pem
+    options:
+      disableNameSuffixHash: true
