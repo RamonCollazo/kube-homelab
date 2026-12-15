@@ -29,24 +29,16 @@ data:
         service: http://forgejo-http.forgejo.svc.cluster.local:3000
       - hostname: netbox.raymondcollazo.com
         service: http://netbox.netbox.svc.cluster.local:80
-      - hostname: grampsweb.raymondcollazo.com
-        service: http://grampsweb.grampsweb.svc.cluster.local:5000
       - hostname: mattermost.raymondcollazo.com
         service: http://mattermost-team-edition.mattermost.svc.cluster.local:8065
       - hostname: auth.raymondcollazo.com
         service: http://authentik-server.authentik.svc.cluster.local
-      - hostname: linkwarden.raymondcollazo.com
-        service: http://linkwarden.linkwarden.svc.cluster.local:3000
       - hostname: immich.raymondcollazo.com
         service: http://immich-server.immich.svc.cluster.local:2283
-      - hostname: kavita.raymondcollazo.com
-        service: http://kavita.kavita.svc.cluster.local:5000
       - hostname: rustfs-s3.raymondcollazo.com
         service: http://rustfs-svc.rustfs.svc.cluster.local:9000
       - hostname: nextcloud.raymondcollazo.com
         service: http://nextcloud.nextcloud.svc.cluster.local:8080
       - hostname: jellyfin.raymondcollazo.com
         service: http://jellyfin.jellyfin.svc.cluster.local:8096
-      - hostname: obsidian.raymondcollazo.com
-        service: http://livesync-svc-couchdb.obsidian-livesync.svc.cluster.local:5984
       - service: http_status:404
