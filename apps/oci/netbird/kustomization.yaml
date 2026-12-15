@@ -3,11 +3,10 @@ kind: Kustomization
 namespace: netbird
 resources:
   - ../../base/netbird/
-  - ./secrets.yaml
   - ./route.yaml
-  - ./secrets-authentik.yaml
   - ./proxy.yaml
   - ./secretproviderclass-proxy.yaml
+  - ./secretproviderclass-backend.yaml
 configurations:
   - kustomizeconfig.yaml
 configMapGenerator:
