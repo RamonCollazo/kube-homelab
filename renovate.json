@@ -36,17 +36,6 @@
         "https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>[^/]+)/"
       ],
       "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/(^|/)machines/.+/deploy/bootstrap-host\\.sh$/"
-      ],
-      "matchStrings": [
-        "SOPS_VERSION=(?<currentValue>v[0-9.]+)"
-      ],
-      "depNameTemplate": "getsops/sops",
-      "datasourceTemplate": "github-releases"
     }
   ],
   "packageRules": [

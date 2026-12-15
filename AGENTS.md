@@ -22,7 +22,6 @@ The single GitOps source of truth for two Kubernetes clusters, reconciled by Flu
 | `infrastructure/{controllers,configs,crds}/` | Operators, cluster configuration, CRDs |
 | `monitoring/{controllers,configs}/` | Monitoring stack and its configuration |
 | `omni/` | Omni cluster templates and patches for the Talos cluster |
-| `machines/` | Non-Kubernetes hosts (Docker compose stacks and their deploy units) |
 | `scripts/` | Repo helpers, e.g. the SOPS check used by the pre-commit hook |
 
 Do not reorganize the top level.
