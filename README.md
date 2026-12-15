@@ -34,7 +34,7 @@ This repository manages **two clusters**, both reconciled by the same Flux GitOp
 | **Cache / Queue** | **Valkey** | Redis-compatible in-memory store for cache, queues, and sessions, one instance per app. |
 | **Public Access** | **NetBird Reverse Proxy** | Publishes home-cluster apps from the OCI cluster's gateway, reaching them over NetBird routing peers. |
 | **Identity & Access** | **Authentik** | SSO/IdP for centralized authentication and fine-grained authorization. |
-| **Secrets Management** | **SOPS** and **OpenBao** | SOPS encrypts secrets in Git with an Age key; OpenBao serves runtime secrets through the Secrets Store CSI driver. |
+| **Secrets Management** | **SOPS**, **OpenBao** and **OCI Vault** | On staging, SOPS encrypts secrets in Git with an Age key and OpenBao serves runtime secrets; the OCI cluster reads all its secrets from OCI Vault. Both deliver through the Secrets Store CSI driver. |
 | **TLS** | **cert-manager** | Automated certificate issuance and renewal. |
 
 ### 📂 Repository Structure (Monorepo)
@@ -71,7 +71,7 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 
 ### 🔒 Secrets Management
 
-All sensitive configuration data is committed to this public repository in an **encrypted** state using **SOPS (Secrets OPerationS)** with **Age Encryption**. The Flux controllers securely decrypt these files at runtime using a private key stored only within the cluster. On staging, some apps read their secrets at runtime from **OpenBao** through the **Secrets Store CSI driver** instead.
+All sensitive configuration data is committed to this public repository in an **encrypted** state using **SOPS (Secrets OPerationS)** with **Age Encryption**. The staging cluster's Flux controllers decrypt these files at runtime using a private key stored only within that cluster. The OCI cluster keeps no secrets in Git: they live in OCI Vault and reach pods through the Secrets Store CSI driver. On staging, some apps read their secrets at runtime from **OpenBao** through the **Secrets Store CSI driver** instead.
 
 ---
 
