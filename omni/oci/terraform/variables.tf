@@ -44,9 +44,9 @@ variable "public_tcp_ports" {
 }
 
 variable "public_udp_ports" {
-  description = "UDP ports open to the internet: UniFi STUN and discovery."
+  description = "UDP ports open to the internet: STUN (3478), UniFi discovery (10001) and the NetBird reverse proxy's WireGuard (51820)."
   type        = list(number)
-  default     = [3478, 10001]
+  default     = [3478, 10001, 51820]
 }
 
 variable "image_file" {
