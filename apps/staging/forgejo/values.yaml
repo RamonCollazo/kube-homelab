@@ -1,7 +1,6 @@
 gitea:
   admin:
     existingSecret: forgejo-admin
-
   config:
     server:
       DOMAIN: forgejo.raymondcollazo.com
@@ -26,14 +25,14 @@ gitea:
       ENABLE_AUTO_REGISTRATION: "true"
       USERNAME: preferred_username
       ACCOUNT_LINKING: auto
-
+    service:
+      ALLOW_ONLY_EXTERNAL_REGISTRATION: "true"
   additionalConfigFromEnvs:
     - name: FORGEJO__database__PASSWD
       valueFrom:
         secretKeyRef:
           name: forgejo-db
           key: password
-
   oauth:
     - name: authentik
       provider: openidConnect
