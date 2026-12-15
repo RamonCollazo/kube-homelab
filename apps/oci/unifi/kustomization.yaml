@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../base/unifi/
   - ./configmap.yaml
-  - ./secrets.yaml
+  - ./secrets-oci-vault.yaml
   - ./route.yaml
   - ./certificate.yaml
   - ./backup.yaml
