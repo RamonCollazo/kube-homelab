@@ -26,13 +26,13 @@ resource "oci_kms_key" "host" {
 
 # Terraform creates each secret with a placeholder and never reads it back; the real value is
 # set out of band as a new secret version, so it stays out of the state file.
-resource "oci_vault_secret" "host" {
-  for_each = toset(var.host_secrets)
+resource "oci_vault_secret" "cluster" {
+  for_each = toset(var.cluster_secrets)
 
   compartment_id = local.compartment_id
   vault_id       = oci_kms_vault.host.id
   key_id         = oci_kms_key.host.id
-  secret_name    = "oci-host-${each.value}"
+  secret_name    = "oci-k8s-${each.value}"
 
   secret_content {
     content_type = "BASE64"

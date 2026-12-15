@@ -78,10 +78,10 @@ variable "data_volume_gbs" {
   default     = 100
 }
 
-variable "host_secrets" {
-  description = "Vault secrets, each stored as oci-host-<name>. The values are set out of band."
+variable "cluster_secrets" {
+  description = "Vault secrets the cluster reads through the Secrets Store CSI driver, each stored as oci-k8s-<name>. The values are set out of band."
   type        = list(string)
-  default     = []
+  default     = ["netbird-proxy-token"]
 }
 
 variable "reserved_private_ip" {
