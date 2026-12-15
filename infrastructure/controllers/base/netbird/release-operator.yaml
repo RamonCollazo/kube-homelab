@@ -28,3 +28,4 @@ spec:
       keyFromSecret:
         name: netbird-mgmt-api-key
         key: NB_API_KEY
+    managementURL: https://netbird.raymondcollazo.com
