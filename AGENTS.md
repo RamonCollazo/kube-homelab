@@ -31,10 +31,11 @@ Do not reorganize the top level.
 
 - **GitOps only.** Every change to cluster state goes through Git and Flux. Read-only `kubectl` and
   `flux` commands and `flux reconcile` are fine; `kubectl apply/edit/patch/delete` to change state is not.
-- **No plaintext secrets.** Secrets are SOPS + age encrypted with their cluster's key. The root
-  `.sops.yaml` chooses the key from the path (`*/staging/...`, `*/oci/...`), so `sops -e -i <file>`
+- **No plaintext secrets.** Staging secrets are SOPS + age encrypted with the staging key. The root
+  `.sops.yaml` chooses the key from the path (`*/staging/...`), so `sops -e -i <file>`
   works from anywhere in the repo; a path with no rule is refused. The `sops-encrypted` pre-commit hook
-  rejects unencrypted secrets.
+  rejects unencrypted secrets. The OCI cluster uses no SOPS: its secrets live in OCI Vault (Terraform
+  `omni/oci`, `cluster_secrets`) and reach pods through the Secrets Store CSI driver.
 - **Renovate owns versions.** Do not bump chart or image versions by hand unless the task is exactly that.
 - **Base and overlay.** Shared definitions in `apps/base/`, cluster-specific values in the overlay.
 - **Config rollout.** Environment variables go in a plain static ConfigMap. File-based config (mounted
