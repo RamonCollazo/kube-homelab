@@ -9,6 +9,12 @@ spec:
     matchLabels:
       app.kubernetes.io/name: hermes
   ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "9120"
+              protocol: TCP
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: netbird
