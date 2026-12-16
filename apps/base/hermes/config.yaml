@@ -35,6 +35,9 @@ skills:
   inline_shell: false
 plugins:
   auto_apply: false
+  disabled:
+    - qqbot
+    - weixin
 webapp:
   enabled: true
   host: 0.0.0.0

@@ -66,8 +66,7 @@ collect_generations(root)
 collect_runtime_generations(install_state_dir(root) / "pm-runtime")
 ' || echo "bootstrap: dependency refresh failed, continuing" >&2
 
-for list in /config/plugins-base /config/plugins; do
-  [ -f "$list" ] || continue
+if [ -f /config/plugins ]; then
   while read -r name ref; do
     case "$name" in "" | \#*) continue ;; esac
     marker="$home/plugins/.$name.ref"
@@ -81,8 +80,8 @@ for list in /config/plugins-base /config/plugins; do
     else
       echo "bootstrap: plugin $name install failed, continuing" >&2
     fi
-  done < "$list"
-done
+  done < /config/plugins
+fi
 
 if ls "$home"/plugins/*/pyproject.toml >/dev/null 2>&1; then
   "$py" -c 'import pm; pm.sync_venv(explicit=True)'
