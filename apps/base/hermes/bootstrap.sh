@@ -76,8 +76,11 @@ for list in /config/plugins-base /config/plugins; do
     fi
     force=""
     [ -d "$home/plugins/$name" ] && force="--force"
-    /opt/hermes/.venv/bin/hermes plugins install "$name" --ref "$ref" --enable --yes-deps $force </dev/null
-    echo "$ref" > "$marker"
+    if /opt/hermes/.venv/bin/hermes plugins install "$name" --ref "$ref" --enable --yes-deps $force </dev/null; then
+      echo "$ref" > "$marker"
+    else
+      echo "bootstrap: plugin $name install failed, continuing" >&2
+    fi
   done < "$list"
 done
 
