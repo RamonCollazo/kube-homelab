@@ -1,0 +1,21 @@
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: openai
+  namespace: agentgateway-system
+spec:
+  ai:
+    provider:
+      openai: {}
+  policies:
+    auth:
+      secretRef:
+        name: llm-openai-key
+    ai:
+      routes:
+        '/v1/chat/completions': Completions
+        '/v1/responses': Responses
+        '/v1/embeddings': Embeddings
+        '/v1/models': Models
+        '*': Passthrough

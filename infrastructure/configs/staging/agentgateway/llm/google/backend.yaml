@@ -2,7 +2,7 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: gemini
+  name: google
   namespace: agentgateway-system
 spec:
   ai:
@@ -11,7 +11,7 @@ spec:
   policies:
     auth:
       secretRef:
-        name: gemini-api-key
+        name: llm-google-key
     ai:
       routes:
         '/v1/chat/completions': Completions

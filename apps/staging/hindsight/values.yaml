@@ -42,7 +42,7 @@ api:
     HINDSIGHT_API_LLM_OPENAI_COMPATIBLE_ENFORCE_SCHEMA: "true"
     HINDSIGHT_API_LLM_1_PROVIDER: openai
     HINDSIGHT_API_LLM_1_MODEL: gemini-3.8-flash
-    HINDSIGHT_API_LLM_1_BASE_URL: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/gemini/v1
+    HINDSIGHT_API_LLM_1_BASE_URL: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/google/v1
     HINDSIGHT_API_LLM_1_API_KEY: held-by-agentgateway
     HINDSIGHT_API_LLM_1_EXTRA_BODY: '{}'
     HINDSIGHT_API_LLM_1_MAX_RETRIES: "3"
