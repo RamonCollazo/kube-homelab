@@ -4,6 +4,8 @@ resources:
   - ./namespace.yaml
   - ./serviceaccount.yaml
   - ./statefulset.yaml
+  - ./webapp-service.yaml
+  - ./networkpolicy.yaml
 configurations:
   - ./kustomizeconfig.yaml
 configMapGenerator:
@@ -12,3 +14,4 @@ configMapGenerator:
       - ./config.yaml
       - ./managed.env
       - ./bootstrap.sh
+      - ./plugins-base

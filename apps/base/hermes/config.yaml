@@ -35,3 +35,12 @@ skills:
   inline_shell: false
 plugins:
   auto_apply: false
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+dashboard:
+  trusted_proxies:
+    - 10.244.0.0/16
+  oauth:
+    provider: self-hosted

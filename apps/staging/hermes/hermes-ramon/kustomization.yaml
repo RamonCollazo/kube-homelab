@@ -6,7 +6,6 @@ resources:
   - ../../../base/hermes/
   - ./secretproviderclass.yaml
   - ./networkpolicy.yaml
-  - ./webapp-service.yaml
   - ./backup.yaml
   - ./backup-secretproviderclass.yaml
   - ./backup-networkpolicy.yaml
@@ -18,5 +17,3 @@ configMapGenerator:
       - ./instance.env
       - ./gitconfig
       - ./plugins
-patches:
-  - path: ./statefulset-patch.yaml
