@@ -14,4 +14,3 @@ configMapGenerator:
       - ./config.yaml
       - ./managed.env
       - ./bootstrap.sh
-      - ./plugins-base
