@@ -3,3 +3,10 @@ model:
   provider: openai-codex
   base_url: https://chatgpt.com/backend-api/codex
 timezone: America/Puerto_Rico
+webapp:
+  public_url: https://hermes-ramon.raymondcollazo.com
+dashboard:
+  oauth:
+    self_hosted:
+      issuer: https://auth.raymondcollazo.com/application/o/hermes-ramon/
+      client_id: hermes-ramon
