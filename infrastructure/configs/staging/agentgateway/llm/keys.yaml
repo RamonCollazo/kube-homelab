@@ -1,0 +1,92 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: llm-keys
+  namespace: agentgateway-system
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: llm-keys
+  namespace: agentgateway-system
+spec:
+  provider: openbao
+  parameters:
+    roleName: agentgateway
+    audience: openbao
+    baoCACertPath: /openbao/tls/ca.crt
+    objects: |
+      - objectName: google
+        secretPath: secret/data/agentgateway
+        secretKey: google
+      - objectName: openai
+        secretPath: secret/data/agentgateway
+        secretKey: openai
+      - objectName: anthropic
+        secretPath: secret/data/agentgateway
+        secretKey: anthropic
+  secretObjects:
+    - secretName: llm-google-key
+      type: Opaque
+      data:
+        - objectName: google
+          key: Authorization
+    - secretName: llm-openai-key
+      type: Opaque
+      data:
+        - objectName: openai
+          key: Authorization
+    - secretName: llm-anthropic-key
+      type: Opaque
+      data:
+        - objectName: anthropic
+          key: Authorization
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-keys-holder
+  namespace: agentgateway-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: llm-keys-holder
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: llm-keys-holder
+    spec:
+      serviceAccountName: llm-keys
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65535
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pause
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests:
+              cpu: 1m
+              memory: 8Mi
+            limits:
+              memory: 16Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: keys
+              mountPath: /run/secrets/llm
+              readOnly: true
+      volumes:
+        - name: keys
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: llm-keys

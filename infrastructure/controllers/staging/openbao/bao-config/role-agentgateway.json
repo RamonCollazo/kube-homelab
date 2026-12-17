@@ -1,0 +1,8 @@
+{
+  "bound_service_account_names": ["llm-keys"],
+  "bound_service_account_namespaces": ["agentgateway-system"],
+  "audience": "openbao",
+  "token_policies": ["agentgateway"],
+  "token_ttl": "10m",
+  "token_max_ttl": "10m"
+}
