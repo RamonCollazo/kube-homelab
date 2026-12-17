@@ -4,7 +4,5 @@ resources:
   - ./backend.yaml
   - ./route.yaml
   - ./client-auth.yaml
-  - ./tool-access.yaml
   - ./client-keys.yaml
-  - ./targets/notebooklm.yaml
   - ./targets/firecrawl.yaml
