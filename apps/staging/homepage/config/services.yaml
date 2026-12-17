@@ -15,7 +15,7 @@
         href: https://unifi.raymondcollazo.com/
         description: Unifi network application portal
         icon: unifi.png
-        ping: https://unifi.raymondcollazo.com/
+        siteMonitor: https://unifi.raymondcollazo.com/
 
 - Infrastructure:
     - Authentik:
