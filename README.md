@@ -70,7 +70,7 @@ The cluster state is defined using a **monorepo** structure, which allows for a 
 
 ### 🔒 Secrets Management
 
-All sensitive configuration data is committed to this public repository in an **encrypted** state using **SOPS (Secrets OPerationS)** with **Age Encryption**. The staging cluster's Flux controllers decrypt these files at runtime using a private key stored only within that cluster. The OCI cluster keeps no secrets in Git: they live in OCI Vault and reach pods through the Secrets Store CSI driver. On staging, some apps read their secrets at runtime from **OpenBao** through the **Secrets Store CSI driver** instead.
+All sensitive configuration data is committed to this public repository in an **encrypted** state using **SOPS (Secrets OPerationS)** with **Age Encryption**. The staging cluster's Flux controllers decrypt these files at runtime using a private key stored only within that cluster. The OCI cluster keeps no secrets in Git: they live in OCI Vault and reach pods through the Secrets Store CSI driver. On staging, some apps read their secrets at runtime from **OpenBao** through the **Secrets Store CSI driver** instead, including every LLM provider and MCP client key on agentgateway.
 
 ---
 
@@ -111,8 +111,8 @@ These are the end-user applications currently deployed on the staging cluster.
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/forgejo.png" height="40"/> | **Forgejo** | Self-hosted Git forge with OIDC login via Authentik. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/freshrss.png" height="40"/> | **FreshRSS** | Lightweight, multi-user RSS aggregator and reader. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/gramps.png" height="40"/> | **GrampsWeb** | Web frontend for the Gramps genealogy application. |
-| <img src="https://github.com/NousResearch.png" height="40"/> | **Hermes Agent** | Self-hosted AI companion agent with persistent memory. |
-| <img src="https://github.com/vectorize-io.png" height="40"/> | **Hindsight** | Long-term memory service for AI agents, backed by PostgreSQL with pgvector. |
+| <img src="https://github.com/NousResearch.png" height="40"/> | **Hermes Agent** | Self-hosted AI companion agent with persistent memory, reachable from the web app and Hermes Mobile through Authentik sign-in. |
+| <img src="https://github.com/vectorize-io.png" height="40"/> | **Hindsight** | Long-term memory service for AI agents, backed by PostgreSQL with pgvector and a local LLM through agentgateway. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/homepage.png" height="40"/> | **Homepage** | Self-hosted homelab dashboard with service tiles, widgets, and health checks. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png" height="40"/> | **Immich** | Self-hosted photo and video backup with ML-powered search and face recognition. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/jellyfin.png" height="40"/> | **Jellyfin** | Media server with NVIDIA GPU transcoding and live TV guide data. |
@@ -123,7 +123,6 @@ These are the end-user applications currently deployed on the staging cluster.
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/n8n.png" width="64"/> | **n8n** | Workflow automation platform with a visual node editor. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/netbox.png" height="40"/> | **NetBox** | Network source of truth for IPAM, DCIM, and infrastructure documentation. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nextcloud.png" width="64"/> | **Nextcloud** | Self-hosted file sync, sharing, and collaboration platform. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/notebook-lm.png" height="40"/> | **NotebookLM MCP** | MCP server that gives AI agents access to Google NotebookLM. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/obsidian.png" height="40"/> | **Obsidian LiveSync** | CouchDB backend for syncing Obsidian vaults across devices. |
 
 Open WebUI and Paperless-ngx are defined in `apps/` but currently disabled.
@@ -162,7 +161,7 @@ These are the essential cluster-wide services and operators that enable the enti
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/authentik.png" height="40"/> | **Authentik** | Identity/Access | SSO/IdP for apps; OIDC/SAML providers with policy-driven access. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/openbao.png" height="40"/> | **OpenBao** | Secrets | Secrets manager on the staging cluster whose secrets reach pods through the Secrets Store CSI driver. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kubernetes.png" height="40"/> | **Secrets Store CSI Driver** | Secrets | Delivers secrets to pods from OpenBao on staging and from OCI Vault on OCI, where it runs a multi-arch build of Oracle's provider for the arm64 node. |
-| <img src="https://github.com/agentgateway.png" height="40"/> | **agentgateway** | AI Gateway | Gateway for LLM and MCP traffic, with client authentication and policies. |
+| <img src="https://github.com/agentgateway.png" height="40"/> | **agentgateway** | AI Gateway | In-cluster gateway to a local llama.cpp server and the Google, OpenAI and Anthropic APIs, plus a federated MCP endpoint with per-client API keys. Provider and client keys come from OpenBao. |
 | <img src="https://github.com/kagent-dev.png" height="40"/> | **kagent** | AI Agents | Kubernetes-native framework for running AI agents in the cluster. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rustfs.png" width="64"/> | **RustFS** | Storage | S3-compatible object storage for PostgreSQL backups, OpenBao snapshots, and application data. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/renovate.png" height="40"/> | **Renovate** | Automation | Dependency discovery and automatic update PRs for charts, images, and manifests. |
