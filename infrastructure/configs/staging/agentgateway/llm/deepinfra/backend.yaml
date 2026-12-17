@@ -1,0 +1,22 @@
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: deepinfra
+  namespace: agentgateway-system
+spec:
+  ai:
+    provider:
+      host: api.deepinfra.com
+      port: 443
+      custom:
+        providerOverride: deepinfra
+        formats:
+          - type: Completions
+            path: /v1/openai/chat/completions
+  policies:
+    auth:
+      secretRef:
+        name: llm-deepinfra-key
+    tls:
+      sni: api.deepinfra.com
