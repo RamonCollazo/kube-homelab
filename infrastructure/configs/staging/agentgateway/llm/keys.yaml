@@ -29,6 +29,9 @@ spec:
       - objectName: llama
         secretPath: secret/data/agentgateway
         secretKey: llama
+      - objectName: mcp-host
+        secretPath: secret/data/agentgateway
+        secretKey: mcp-host
       - objectName: firecrawl
         secretPath: secret/data/agentgateway
         secretKey: firecrawl
@@ -48,6 +51,11 @@ spec:
       data:
         - objectName: llama
           key: Authorization
+    - secretName: mcp-clients
+      type: Opaque
+      data:
+        - objectName: mcp-host
+          key: host
     - secretName: mcp-firecrawl-key
       type: Opaque
       data:

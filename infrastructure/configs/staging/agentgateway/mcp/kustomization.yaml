@@ -4,4 +4,3 @@ resources:
   - ./backend.yaml
   - ./route.yaml
   - ./client-auth.yaml
-  - ./client-keys.yaml
