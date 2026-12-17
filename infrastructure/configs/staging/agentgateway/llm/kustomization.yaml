@@ -4,6 +4,7 @@ resources:
   - ./keys.yaml
   - ./anthropic/
   - ./claude-teams/
+  - ./deepinfra/
   - ./google/
   - ./llama/
   - ./openai/
