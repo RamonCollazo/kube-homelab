@@ -13,7 +13,7 @@ spec:
   policies:
     auth:
       secretRef:
-        name: llama-api-key
+        name: llm-llama-key
     ai:
       routes:
         '/v1/chat/completions': Completions
