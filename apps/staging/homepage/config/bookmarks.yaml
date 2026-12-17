@@ -21,6 +21,17 @@
     - Cloudflare:
         - href: https://dash.cloudflare.com/
           icon: cloudflare.png
-    - Netbird:
-        - href: https://app.netbird.io/
-          icon: netbird.png
+    - Firecrawl:
+        - href: https://www.firecrawl.dev/app
+          icon: https://github.com/firecrawl.png
+
+- AI Providers:
+    - Google AI Studio:
+        - href: https://aistudio.google.com/
+          icon: google-gemini.png
+    - OpenAI Platform:
+        - href: https://platform.openai.com/
+          icon: openai.png
+    - Claude Platform:
+        - href: https://platform.claude.com/
+          icon: claude-ai.png
