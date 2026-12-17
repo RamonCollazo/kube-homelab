@@ -9,18 +9,6 @@ spec:
     failureMode: FailOpen
     prefixMode: Always
     targets:
-      - name: notebooklm
-        static:
-          host: notebooklm-mcp.notebooklm.svc.cluster.local
-          port: 9420
-          path: /mcp
-          protocol: StreamableHTTP
-          policies:
-            http:
-              requestTimeout: 10m
-            auth:
-              secretRef:
-                name: notebooklm-mcp-token
       - name: firecrawl
         static:
           host: mcp.firecrawl.dev
