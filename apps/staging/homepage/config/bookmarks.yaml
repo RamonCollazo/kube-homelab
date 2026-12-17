@@ -10,12 +10,9 @@
           icon: github.png
 
 - Cloud Platforms:
-    - GreenCloud VPS:
-        - href: https://greencloudvps.com/billing/login
-          icon: https://cdn.brandfetch.io/id0SQOHn0d/w/2048/h/2048/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768745422984
-    - RackNerd:
-        - href: https://my.racknerd.com/index.php?rp=/login
-          icon: racknerd-dark.png
+    - Oracle Cloud:
+        - href: https://cloud.oracle.com/
+          icon: oracle-cloud.png
 
 - Cloud Services:
     - Cloudflare:
