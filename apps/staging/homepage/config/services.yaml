@@ -28,6 +28,28 @@
         description: S3-compatible object storage for backups
         icon: minio.png
         siteMonitor: https://rustfs.raymondcollazo.com
+    - OpenBao:
+        href: https://secrets.raymondcollazo.com/ui/
+        description: Secrets manager for apps and AI keys
+        icon: openbao.png
+        siteMonitor: https://secrets.raymondcollazo.com/ui/
+    - NetBird:
+        href: https://netbird.raymondcollazo.com
+        description: Self-hosted mesh VPN and reverse proxy
+        icon: netbird.png
+        siteMonitor: https://netbird.raymondcollazo.com
+
+- AI:
+    - Hermes:
+        href: https://hermes-ramon.raymondcollazo.com
+        description: Personal AI agent
+        icon: https://github.com/NousResearch.png
+        siteMonitor: https://hermes-ramon.raymondcollazo.com
+    - Hindsight:
+        href: https://hindsight.raymondcollazo.com
+        description: Long-term memory for AI agents
+        icon: https://github.com/vectorize-io.png
+        siteMonitor: https://hindsight.raymondcollazo.com
 
 - Monitoring:
     - Grafana:

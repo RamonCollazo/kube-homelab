@@ -13,6 +13,8 @@ layout:
     style: column
   Infrastructure:
     style: column
+  AI:
+    style: column
   Monitoring:
     style: column
   Dev Tools:
