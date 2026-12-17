@@ -13,4 +13,4 @@ spec:
     apiKeyAuthentication:
       mode: Strict
       secretRef:
-        name: mcp-client-keys
+        name: mcp-clients
