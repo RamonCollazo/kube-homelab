@@ -26,6 +26,9 @@ spec:
       - objectName: anthropic
         secretPath: secret/data/agentgateway
         secretKey: anthropic
+      - objectName: firecrawl
+        secretPath: secret/data/agentgateway
+        secretKey: firecrawl
   secretObjects:
     - secretName: llm-google-key
       type: Opaque
@@ -36,6 +39,11 @@ spec:
       type: Opaque
       data:
         - objectName: openai
+          key: Authorization
+    - secretName: mcp-firecrawl-key
+      type: Opaque
+      data:
+        - objectName: firecrawl
           key: Authorization
     - secretName: llm-anthropic-key
       type: Opaque

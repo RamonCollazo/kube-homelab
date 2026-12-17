@@ -22,4 +22,4 @@ spec:
               sni: mcp.firecrawl.dev
             auth:
               secretRef:
-                name: firecrawl-mcp-token
+                name: mcp-firecrawl-key

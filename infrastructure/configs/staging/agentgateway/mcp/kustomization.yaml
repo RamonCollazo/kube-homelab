@@ -5,4 +5,3 @@ resources:
   - ./route.yaml
   - ./client-auth.yaml
   - ./client-keys.yaml
-  - ./targets/firecrawl.yaml
