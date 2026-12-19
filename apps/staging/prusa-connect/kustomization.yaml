@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
   - ../../base/prusa-connect/
   - ./route.yaml
+  - ./certificates.yaml
+  - ./printer-service.yaml
 configMapGenerator:
   - name: prusa-connect-config
     namespace: prusa-connect

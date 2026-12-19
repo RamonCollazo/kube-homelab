@@ -6,6 +6,15 @@ core:
     format: json
   frontend:
     printer_address: https://p.raymondcollazo.com
+  connectors:
+    xbuddy:
+      type: xbuddy
+      config:
+        listener:
+          addr: ":8443"
+          tls:
+            certificate: /tls/tls.crt
+            key: /tls/tls.key
   discovery:
     enabled: false
   overlay: /config/config.d/resources.json
