@@ -13,6 +13,7 @@ spec:
       sectionName: lan-http
   hostnames:
     - "prusa.raymondcollazo.com"
+    - "p.raymondcollazo.com"
   rules:
     - backendRefs:
         - name: prusa-connect
