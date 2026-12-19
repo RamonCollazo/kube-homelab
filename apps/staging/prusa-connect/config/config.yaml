@@ -15,7 +15,7 @@ core:
     client_id: prusa-connect
     redirect_uri: https://prusa.raymondcollazo.com/api/v1/auth/callback
     provider_name: Authentik
-  principal: operator
+  principal: 636ffe075a584de9356f4b52835110a2833174e6bd92315a26d07d0a2feb0fdf
   site: homelab
   shutdown_timeout: 15s
 resources:
