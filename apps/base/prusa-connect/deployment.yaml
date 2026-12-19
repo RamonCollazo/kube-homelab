@@ -25,30 +25,33 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
-        - name: upgrade-check
+        - name: render-config
           image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4
           command: [/bin/sh, -ec]
           args:
-            - >-
-              if [ -e /config/config.d/authz.db ]; then
-                exec /prusa_connect upgrade check
-                -config /etc/prusa-connect/config.yaml;
-              fi
+            - |
+              umask 077
+              {
+                cat /etc/prusa-connect-template/config.yaml
+                printf 'persistence:\n  type: postgres\n  postgres:\n    dsn: "%s"\n' "$DB_URI"
+              } > /etc/prusa-connect/config.yaml
+          env:
+            - name: DB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: prusa-connect-pg-app
+                  key: uri
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
           volumeMounts:
+            - name: config-template
+              mountPath: /etc/prusa-connect-template
+              readOnly: true
             - name: config
               mountPath: /etc/prusa-connect
-              readOnly: true
-            - name: state
-              mountPath: /config/config.d
-            - name: storage
-              mountPath: /storage
-            - name: tmp
-              mountPath: /tmp
       containers:
         - name: server
           image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4
@@ -103,9 +106,12 @@ spec:
               mountPath: /tls
               readOnly: true
       volumes:
-        - name: config
+        - name: config-template
           configMap:
             name: prusa-connect-config
+        - name: config
+          emptyDir:
+            sizeLimit: 1Mi
         - name: state
           persistentVolumeClaim:
             claimName: prusa-connect-state
