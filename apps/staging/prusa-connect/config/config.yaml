@@ -6,6 +6,7 @@ core:
     format: json
   frontend:
     printer_address: https://p.raymondcollazo.com
+    printer_custom_ca: true
   connectors:
     xbuddy:
       type: xbuddy
