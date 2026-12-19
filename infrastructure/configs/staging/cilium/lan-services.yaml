@@ -1,0 +1,21 @@
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: lan-services-pool
+spec:
+  blocks:
+    - start: "10.0.150.61"
+      stop: "10.0.150.69"
+  serviceSelector:
+    matchLabels:
+      lan-loadbalancer: "true"
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: lan-services-policy
+spec:
+  serviceSelector:
+    matchLabels:
+      lan-loadbalancer: "true"
+  loadBalancerIPs: true

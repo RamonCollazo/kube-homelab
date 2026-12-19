@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ./ippool.yaml/
   - ./l2policy.yaml/
+  - ./lan-services.yaml
   - ./gateway.yaml
   - ./hubble-ui-route.yaml
   - ./certificate.yaml

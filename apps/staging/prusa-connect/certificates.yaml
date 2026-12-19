@@ -1,0 +1,55 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: prusa-connect-selfsigned
+  namespace: prusa-connect
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: prusa-connect-printer-ca
+  namespace: prusa-connect
+spec:
+  isCA: true
+  commonName: Prusa Connect printer CA
+  secretName: prusa-connect-printer-ca
+  duration: 87600h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: prusa-connect-selfsigned
+    kind: Issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: prusa-connect-printer-ca
+  namespace: prusa-connect
+spec:
+  ca:
+    secretName: prusa-connect-printer-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: prusa-connect-printer-tls
+  namespace: prusa-connect
+spec:
+  secretName: prusa-connect-printer-tls
+  duration: 17520h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  dnsNames:
+    - p.raymondcollazo.com
+  usages:
+    - server auth
+    - digital signature
+  issuerRef:
+    name: prusa-connect-printer-ca
+    kind: Issuer

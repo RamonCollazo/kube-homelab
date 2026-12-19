@@ -59,6 +59,8 @@ spec:
           ports:
             - name: api
               containerPort: 8080
+            - name: printer
+              containerPort: 8443
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -97,6 +99,9 @@ spec:
               mountPath: /storage
             - name: tmp
               mountPath: /tmp
+            - name: printer-tls
+              mountPath: /tls
+              readOnly: true
       volumes:
         - name: config
           configMap:
@@ -110,3 +115,6 @@ spec:
         - name: tmp
           emptyDir:
             sizeLimit: 1Gi
+        - name: printer-tls
+          secret:
+            secretName: prusa-connect-printer-tls
