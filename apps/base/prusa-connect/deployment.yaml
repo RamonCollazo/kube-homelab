@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prusa-connect
+  namespace: prusa-connect
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: prusa-connect
+  template:
+    metadata:
+      labels:
+        app: prusa-connect
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: upgrade-check
+          image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4
+          command: [/bin/sh, -ec]
+          args:
+            - >-
+              if [ -e /config/config.d/authz.db ]; then
+                exec /prusa_connect upgrade check
+                -config /etc/prusa-connect/config.yaml;
+              fi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prusa-connect
+              readOnly: true
+            - name: state
+              mountPath: /config/config.d
+            - name: storage
+              mountPath: /storage
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: server
+          image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4
+          args:
+            - core
+            - -config
+            - /etc/prusa-connect/config.yaml
+          ports:
+            - name: api
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          startupProbe:
+            httpGet:
+              path: /api/v1/health
+              port: api
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: api
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/v1/readiness
+              port: api
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prusa-connect
+              readOnly: true
+            - name: state
+              mountPath: /config/config.d
+            - name: storage
+              mountPath: /storage
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: prusa-connect-config
+        - name: state
+          persistentVolumeClaim:
+            claimName: prusa-connect-state
+        - name: storage
+          persistentVolumeClaim:
+            claimName: prusa-connect-storage
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi

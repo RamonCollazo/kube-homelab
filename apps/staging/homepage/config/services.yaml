@@ -137,3 +137,10 @@
         icon: wordpress.png
         siteMonitor: https://smartrenergy.com/
 
+
+- Devices:
+    - Prusa Connect:
+        href: https://prusa.raymondcollazo.com
+        description: Self-hosted 3D printer fleet management
+        icon: prusa-research.png
+        siteMonitor: https://prusa.raymondcollazo.com

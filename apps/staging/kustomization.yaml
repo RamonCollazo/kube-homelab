@@ -20,3 +20,4 @@ resources:
   # - ./paperless-ngx/
   - ./jellyfin/
   - ./obsidian-livesync/
+  - ./prusa-connect/
