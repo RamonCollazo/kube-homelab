@@ -5,6 +5,9 @@ resources:
   - ./route.yaml
   - ./certificates.yaml
   - ./printer-service.yaml
+  - ./database.yaml
+  - ./backup.yaml
+  - ./secrets.yaml
 configMapGenerator:
   - name: prusa-connect-config
     namespace: prusa-connect
