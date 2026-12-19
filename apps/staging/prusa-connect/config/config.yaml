@@ -4,6 +4,8 @@ core:
   log:
     level: info
     format: json
+  frontend:
+    printer_address: https://p.raymondcollazo.com
   discovery:
     enabled: false
   overlay: /config/config.d/resources.json
