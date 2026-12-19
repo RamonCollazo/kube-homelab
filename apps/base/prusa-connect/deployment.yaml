@@ -35,6 +35,8 @@ spec:
                 cat /etc/prusa-connect-template/config.yaml
                 printf 'persistence:\n  type: postgres\n  postgres:\n    dsn: "%s"\n' "$DB_URI"
               } > /etc/prusa-connect/config.yaml
+              mkdir -p /etc/prusa-connect/certs
+              sed "/-----/d" /etc/prusa-connect-ca/ca.crt | base64 -d > /etc/prusa-connect/certs/connect.der
           env:
             - name: DB_URI
               valueFrom:
@@ -52,6 +54,9 @@ spec:
               readOnly: true
             - name: config
               mountPath: /etc/prusa-connect
+            - name: printer-ca
+              mountPath: /etc/prusa-connect-ca
+              readOnly: true
       containers:
         - name: server
           image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4
@@ -124,3 +129,9 @@ spec:
         - name: printer-tls
           secret:
             secretName: prusa-connect-printer-tls
+        - name: printer-ca
+          secret:
+            secretName: prusa-connect-printer-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
