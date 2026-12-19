@@ -35,8 +35,8 @@ spec:
                 cat /etc/prusa-connect-template/config.yaml
                 printf 'persistence:\n  type: postgres\n  postgres:\n    dsn: "%s"\n' "$DB_URI"
               } > /etc/prusa-connect/config.yaml
-              mkdir -p /etc/prusa-connect/certs
-              sed "/-----/d" /etc/prusa-connect-ca/ca.crt | base64 -d > /etc/prusa-connect/certs/connect.der
+              mkdir -p /etc/prusa-connect/config.d/certs
+              sed "/-----/d" /etc/prusa-connect-ca/ca.crt | base64 -d > /etc/prusa-connect/config.d/certs/connect.der
           env:
             - name: DB_URI
               valueFrom:
