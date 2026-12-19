@@ -11,3 +11,8 @@ configMapGenerator:
   - name: authentik-values
     files:
       - ./values.yaml
+  - name: authentik-blueprints
+    files:
+      - ./blueprints/prusa-connect.yaml
+    options:
+      disableNameSuffixHash: true

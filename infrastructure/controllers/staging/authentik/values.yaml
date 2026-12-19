@@ -65,3 +65,7 @@ worker:
               app.kubernetes.io/name: authentik
               app.kubernetes.io/component: worker
           topologyKey: kubernetes.io/hostname
+
+blueprints:
+  configMaps:
+    - authentik-blueprints
