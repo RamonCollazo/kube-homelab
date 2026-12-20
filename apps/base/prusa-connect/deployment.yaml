@@ -69,6 +69,8 @@ spec:
               containerPort: 8080
             - name: printer
               containerPort: 8443
+            - name: camera
+              containerPort: 9443
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
