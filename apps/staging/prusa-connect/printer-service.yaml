@@ -15,3 +15,6 @@ spec:
     - name: printer
       port: 443
       targetPort: printer
+    - name: camera
+      port: 9443
+      targetPort: camera
