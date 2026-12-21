@@ -77,9 +77,10 @@
       "allowedVersions": "<13"
     },
     {
-      "description": "Hold the kubectl image on 1.37.x, one minor above the Kubernetes 1.36 API servers on both clusters, the widest skew kubectl supports; lift one minor each time the clusters upgrade",
+      "description": "Hold kubectl (the CronJob image and the mise tool) on 1.37.x, one minor above the Kubernetes 1.36 API servers on both clusters, the widest skew kubectl supports; lift one minor each time the clusters upgrade",
       "matchPackageNames": [
-        "registry.k8s.io/kubectl"
+        "registry.k8s.io/kubectl",
+        "kubernetes/kubernetes"
       ],
       "allowedVersions": "<1.38.0"
     },

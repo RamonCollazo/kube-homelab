@@ -4,8 +4,8 @@
 _.file = ".env"
 
 [tools]
-# Kubernetes CLI.
-kubectl = "latest"
+# Kubernetes CLI. Held within one minor of the clusters (see renovate.json).
+kubectl = "1.37"
 # Talos Linux CLI — the immutable node OS.
 talosctl = "latest"
 # Omni CLI — manages the Talos/Omni staging cluster (see ./omni).
