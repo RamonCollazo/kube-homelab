@@ -77,6 +77,13 @@
       "allowedVersions": "<13"
     },
     {
+      "description": "Hold the kubectl image on 1.37.x, one minor above the Kubernetes 1.36 API servers on both clusters, the widest skew kubectl supports; lift one minor each time the clusters upgrade",
+      "matchPackageNames": [
+        "registry.k8s.io/kubectl"
+      ],
+      "allowedVersions": "<1.38.0"
+    },
+    {
       "description": "Ignore OCI packages from Codeberg (not supported by Renovate)",
       "matchPackageNames": [
         "codeberg.org/forgejo-contrib/forgejo",
