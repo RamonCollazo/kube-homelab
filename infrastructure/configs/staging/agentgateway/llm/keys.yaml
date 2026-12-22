@@ -35,6 +35,9 @@ spec:
       - objectName: mcp-host
         secretPath: secret/data/agentgateway
         secretKey: mcp-host
+      - objectName: mcp-hermes-ramon
+        secretPath: secret/data/agentgateway
+        secretKey: mcp-hermes-ramon
       - objectName: firecrawl
         secretPath: secret/data/agentgateway
         secretKey: firecrawl
@@ -59,6 +62,8 @@ spec:
       data:
         - objectName: mcp-host
           key: host
+        - objectName: mcp-hermes-ramon
+          key: hermes-ramon
     - secretName: mcp-firecrawl-key
       type: Opaque
       data:
