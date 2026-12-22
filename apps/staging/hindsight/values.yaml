@@ -40,6 +40,8 @@ api:
     HINDSIGHT_API_LLM_MAX_CONCURRENT: "4"
     HINDSIGHT_API_RERANKER_MAX_CANDIDATES_MID: "24"
     HINDSIGHT_API_RERANKER_MAX_CANDIDATES_HIGH: "100"
+    # One live pod per worker ID: needs replicaCount 1 and strategy Recreate.
+    HINDSIGHT_API_WORKER_ID: hindsight-api
 
 controlPlane:
   resources:
