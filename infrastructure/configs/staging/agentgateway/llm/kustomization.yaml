@@ -6,5 +6,5 @@ resources:
   - ./claude-teams/
   - ./deepinfra/
   - ./google/
-  - ./llama/
+  - ./stt/
   - ./openai/

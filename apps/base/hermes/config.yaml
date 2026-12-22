@@ -47,3 +47,11 @@ dashboard:
     - 10.244.0.0/16
   oauth:
     provider: self-hosted
+stt:
+  provider: openai
+  language: ''
+  openai:
+    base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/stt/v1
+    api_key: held-by-agentgateway
+voice:
+  client_direct: false
