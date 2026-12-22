@@ -10,3 +10,17 @@ dashboard:
     self_hosted:
       issuer: https://auth.raymondcollazo.com/application/o/hermes-ramon/
       client_id: hermes-ramon
+providers:
+  gw-openai:
+    api_mode: codex_responses
+    base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/openai/v1
+    api_key: gateway-held
+delegation:
+  provider: gw-openai
+  model: gpt-6.1-terra
+  reasoning_effort: medium
+mcp_servers:
+  firecrawl:
+    url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/mcp
+    headers:
+      Authorization: Bearer ${env:AGENTGATEWAY_MCP_KEY}
