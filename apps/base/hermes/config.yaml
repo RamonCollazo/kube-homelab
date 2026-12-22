@@ -47,3 +47,20 @@ dashboard:
     - 10.244.0.0/16
   oauth:
     provider: self-hosted
+stt:
+  provider: openai
+  language: ''
+  openai:
+    base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/speech/v1
+    api_key: held-by-agentgateway
+tts:
+  provider: openai
+  openai:
+    model: supertonic
+    voice: F2
+    base_url: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/speech/v1
+    api_key: held-by-agentgateway
+    instructions: ''
+    pcm_sample_rate: 44100
+voice:
+  client_direct: false

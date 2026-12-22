@@ -52,7 +52,7 @@ spec:
       data:
         - objectName: openai
           key: Authorization
-    - secretName: llm-llama-key
+    - secretName: llm-speech-key
       type: Opaque
       data:
         - objectName: llama

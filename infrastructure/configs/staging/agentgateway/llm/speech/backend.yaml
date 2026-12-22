@@ -2,7 +2,7 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: llama
+  name: speech
   namespace: agentgateway-system
 spec:
   ai:
@@ -13,11 +13,9 @@ spec:
   policies:
     auth:
       secretRef:
-        name: llm-llama-key
+        name: llm-speech-key
     ai:
       routes:
-        '/v1/chat/completions': Completions
-        '/v1/models': Models
         '*': Passthrough
     tcp:
       connectTimeout: 3s
