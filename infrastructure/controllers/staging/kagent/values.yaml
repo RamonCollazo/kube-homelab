@@ -28,12 +28,13 @@ providers:
   default: openAI
   openAI:
     provider: OpenAI
-    model: gemma-4-12b
+    model: gpt-6.1-sol
     apiKeySecretRef: kagent-openai
     apiKeySecretKey: OPENAI_API_KEY
     apiKey: held-by-agentgateway
     config:
-      baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/llama/v1
+      baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/openai/v1
+      reasoningEffort: medium
 
 ui:
   route:
