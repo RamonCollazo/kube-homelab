@@ -45,7 +45,7 @@ spec:
               protocol: TCP
           rules:
             http:
-              - path: /stt/.*
+              - path: /speech/.*
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: mattermost

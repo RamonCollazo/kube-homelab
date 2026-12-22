@@ -2,7 +2,7 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: stt
+  name: speech
   namespace: agentgateway-system
 spec:
   ai:
@@ -13,7 +13,7 @@ spec:
   policies:
     auth:
       secretRef:
-        name: llm-stt-key
+        name: llm-speech-key
     ai:
       routes:
         '*': Passthrough
