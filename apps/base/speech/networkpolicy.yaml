@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: speech-backup
+  namespace: speech
+spec:
+  endpointSelector:
+    matchLabels:
+      app: speech-backup
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: agentgateway-system
+      toPorts:
+        - ports:
+            - port: "8081"
+              protocol: TCP

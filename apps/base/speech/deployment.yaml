@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: speech-backup
+  namespace: speech
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: speech-backup
+  template:
+    metadata:
+      labels:
+        app: speech-backup
+    spec:
+      priorityClassName: gpu-opportunistic
+      runtimeClassName: nvidia
+      enableServiceLinks: false
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - talos-wk-03
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: fetch
+          image: docker.io/curlimages/curl:8.11.1
+          command: ["/bin/sh", "/scripts/fetch.sh"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+          volumeMounts:
+            - name: models
+              mountPath: /models
+            - name: scripts
+              mountPath: /scripts
+      containers:
+        - name: crispasr
+          image: docker.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04
+          command: ["/bin/bash", "/scripts/serve.sh"]
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "4"
+              memory: 3Gi
+              nvidia.com/gpu: 1
+          startupProbe:
+            tcpSocket:
+              port: 8084
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: 8084
+            periodSeconds: 10
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+            - name: scripts
+              mountPath: /scripts
+            - name: tmp
+              mountPath: /tmp
+        - name: proxy
+          image: docker.io/library/python:3.13-slim
+          command: ["python3", "-I", "/scripts/speech_proxy.py"]
+          env:
+            - name: PROXY_PORT
+              value: "8081"
+            - name: STT_PORT
+              value: "8082"
+            - name: TTS_PORT
+              value: "8084"
+          ports:
+            - name: http
+              containerPort: 8081
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            periodSeconds: 10
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: speech-models
+        - name: scripts
+          configMap:
+            name: speech-backup-scripts
+        - name: tmp
+          emptyDir: {}
