@@ -15,7 +15,8 @@
       "/(^|/)[^/]+-deployment\\.ya?ml$/",
       "/(^|/)apps/base/.+\\.ya?ml$/",
       "/(^|/)infrastructure/controllers/base/.+\\.ya?ml$/",
-      "/(^|/)monitoring/controllers/base/.+\\.ya?ml$/"
+      "/(^|/)monitoring/controllers/base/.+\\.ya?ml$/",
+      "/(^|/)apps/oci/netbird/proxy\\.ya?ml$/"
     ]
   },
   "flux": {
@@ -54,6 +55,14 @@
         "rook-ceph-cluster"
       ],
       "allowedVersions": "<1.21.0"
+    },
+    {
+      "description": "Group the NetBird chart (management, signal, relay, dashboard) with the reverse-proxy image pinned in apps/oci/netbird/proxy.yaml, so the proxy moves with the server",
+      "groupName": "netbird",
+      "matchPackageNames": [
+        "netbird",
+        "netbirdio/reverse-proxy"
+      ]
     },
     {
       "description": "Group kagent CRDs and chart; hold on 0.10.x because kagent 1.x runs agents only on Agent Substrate",
