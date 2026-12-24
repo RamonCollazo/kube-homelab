@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: proxy
-          image: netbirdio/reverse-proxy:0.85.2
+          image: netbirdio/reverse-proxy:0.86.0
           env:
             - name: NB_PROXY_TOKEN
               valueFrom:
