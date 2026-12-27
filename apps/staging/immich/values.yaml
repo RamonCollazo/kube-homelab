@@ -2,6 +2,8 @@ controllers:
   main:
     containers:
       main:
+        image:
+          tag: v4.0.1
         env:
           REDIS_HOSTNAME: immich-ds
           DB_HOSTNAME:
