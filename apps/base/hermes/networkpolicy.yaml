@@ -46,14 +46,6 @@ spec:
           rules:
             http:
               - path: /speech/.*
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: mattermost
-            app.kubernetes.io/name: mattermost-team-edition
-      toPorts:
-        - ports:
-            - port: "8065"
-              protocol: TCP
     - toCIDRSet:
         - cidr: 0.0.0.0/0
           except:
