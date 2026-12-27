@@ -76,13 +76,19 @@ spec:
               memory: 3Gi
               nvidia.com/gpu: 1
           startupProbe:
-            tcpSocket:
-              port: 8084
+            exec:
+              command:
+                - /bin/bash
+                - -c
+                - exec 3<>/dev/tcp/127.0.0.1/8082 4<>/dev/tcp/127.0.0.1/8084
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket:
-              port: 8084
+            exec:
+              command:
+                - /bin/bash
+                - -c
+                - exec 3<>/dev/tcp/127.0.0.1/8082 4<>/dev/tcp/127.0.0.1/8084
             periodSeconds: 10
           volumeMounts:
             - name: models
