@@ -28,6 +28,8 @@ browser:
 platforms:
   api_server:
     enabled: false
+  mattermost:
+    enabled: false
 delegation:
   subagent_auto_approve: false
   max_iterations: 250
