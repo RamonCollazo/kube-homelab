@@ -66,5 +66,7 @@ systemExtensions:
 patches:
   - name: nvidia
     file: patches/gpu-worker-patch.yaml
+  - name: kubelet-image-gc
+    file: patches/kubelet-image-gc.yaml
   # - name: netbird
   #   file: patches/netbird-worker-patch.yaml
