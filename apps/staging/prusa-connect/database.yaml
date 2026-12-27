@@ -16,6 +16,13 @@ spec:
     initdb:
       database: prusa_connect
       owner: prusa_connect
+  managed:
+    roles:
+      - name: prusa_connect
+        ensure: present
+        login: true
+        createdb: true
+        createrole: true
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
