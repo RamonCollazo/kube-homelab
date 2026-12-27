@@ -1,0 +1,8 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: gpu-opportunistic
+value: -100
+preemptionPolicy: Never
+globalDefault: false
+description: GPU workloads that give up their GPU to any normal-priority pod.

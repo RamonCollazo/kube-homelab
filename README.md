@@ -124,6 +124,7 @@ These are the end-user applications currently deployed on the staging cluster.
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/netbox.png" height="40"/> | **NetBox** | Network source of truth for IPAM, DCIM, and infrastructure documentation. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nextcloud.png" width="64"/> | **Nextcloud** | Self-hosted file sync, sharing, and collaboration platform. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/obsidian.png" height="40"/> | **Obsidian LiveSync** | CouchDB backend for syncing Obsidian vaults across devices. |
+| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nvidia.png" height="40"/> | **Speech backup** | Fallback speech-to-text and text-to-speech on a worker GPU (CrispASR), used by agentgateway when the desktop speech server is down. |
 
 Open WebUI and Paperless-ngx are defined in `apps/` but currently disabled.
 
@@ -151,7 +152,7 @@ These are the essential cluster-wide services and operators that enable the enti
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mongodb.png" height="40"/> | **MongoDB Operator** | Database | MongoDB Community database for the Unifi Network Application on OCI. |
 | <img src="https://avatars.githubusercontent.com/u/164458127?v=4" height="40"/> | **Valkey** | Cache/Queue | Redis-compatible in-memory store used for cache, session, and queue workloads, one instance per app from the official Valkey Helm chart. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cert-manager.png" height="40"/> | **cert-manager** | TLS | Automated TLS certificate management for internal and external services. |
-| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nvidia.png" height="40"/> | **NVIDIA Device Plugin** | GPU | Exposes GPU resources to Kubernetes workloads (used by Jellyfin for transcoding). |
+| <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nvidia.png" height="40"/> | **NVIDIA Device Plugin** | GPU | Exposes GPU resources to Kubernetes workloads (used by Jellyfin for transcoding and the speech backup). |
 | <img src="https://github.com/kubevirt.png" height="40"/> | **KubeVirt** | Virtualization | Runs virtual machines alongside containers on the staging cluster. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prometheus.png" height="40"/> | **kube-prometheus-stack** | Monitoring/Observability | Full Prometheus metrics and alerting stack with Grafana for visualization. |
 | <img src="https://cdn.brandfetch.io/idY88QL3WO/w/150/h/40/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1766799454821" width="64"/> | **smartctl-exporter** | Monitoring/Observability | Exports NVMe/disk SMART health metrics to Prometheus. |

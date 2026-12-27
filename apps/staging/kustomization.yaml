@@ -21,3 +21,4 @@ resources:
   - ./jellyfin/
   - ./obsidian-livesync/
   - ./prusa-connect/
+  - ./speech/
